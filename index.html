@@ -767,6 +767,182 @@
       color: #fff4d6;
     }
     .closing strong { color: #fff; }
+    .section:not(.reflection)::before {
+      position: absolute;
+      top: -9px;
+      right: clamp(24px, 8vw, 76px);
+      display: grid;
+      min-width: 88px;
+      height: 24px;
+      place-items: center;
+      padding: 0 12px;
+      border: 1px solid #ffffffb0;
+      border-bottom: 0;
+      border-radius: 5px 5px 0 0;
+      color: #324553;
+      content: "ARAL";
+      font-family: "Courier New", monospace;
+      font-size: .68rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+      transform: rotate(1deg);
+    }
+    #nilalaman::before { background: #f5d166; content: "SIMULA"; }
+    #mga-akda::before { background: #f39ab9; content: "MGA SULATIN"; }
+    #pananaliksik::before { background: #8dc5e4; content: "PAGSUSURI"; }
+    #pagninilay::before { background: #f5d166; content: "PAGNINILAY"; }
+    #pangkat::before { background: #a9d8bd; content: "PANGKAT"; }
+    #peer-evaluation::before { background: #c5b2e2; content: "EVALUATION"; }
+    #ebidensya::before { background: #f1a66e; content: "KALAKIP"; }
+    .learning-passport {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 24px 0 4px;
+    }
+    .passport-stamp {
+      display: grid;
+      min-height: 82px;
+      place-content: center;
+      justify-items: center;
+      padding: 12px;
+      border: 2px dashed #7eaed0;
+      border-radius: 8px;
+      background: #eff8ff;
+      color: #235d8c;
+      text-align: center;
+      transform: rotate(-1deg);
+    }
+    .passport-stamp:nth-child(2) { border-color: #e48baa; background: #fff1f6; color: #874b67; transform: rotate(1deg); }
+    .passport-stamp:nth-child(3) { border-color: #d3ae49; background: #fff8df; color: #755d20; transform: rotate(-.6deg); }
+    .passport-stamp span { margin-bottom: 2px; font-size: 1.25rem; line-height: 1.1; }
+    .passport-stamp strong { font-family: "Courier New", monospace; font-size: .7rem; letter-spacing: .08em; }
+    .passport-stamp small { color: #65757c; font-size: .72rem; }
+    .work-tag {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 3px 9px;
+      border: 1px dashed #74a8ce;
+      border-radius: 99px;
+      background: #edf7ff;
+      color: #285d88;
+      font-size: .69rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .work:nth-child(2) .work-tag { border-color: #e68eae; background: #fff0f5; color: #8a4c67; }
+    .work:nth-child(3) .work-tag { border-color: #7eb7d5; background: #eef9ff; color: #245c7f; }
+    .work:nth-child(4) .work-tag { border-color: #c3a9dc; background: #f6f1ff; color: #614d7b; }
+    .work:nth-child(5) .work-tag { border-color: #d6b44d; background: #fff8df; color: #786020; }
+    .contents a { overflow: visible; }
+    .contents a::after {
+      position: absolute;
+      top: -13px;
+      right: 12px;
+      content: "📎";
+      font-size: 1.05rem;
+      filter: drop-shadow(1px 2px 1px #42321c48);
+      transform: rotate(13deg);
+    }
+    .contents a { position: relative; }
+    .cover-photo { border: 2px solid white; }
+    .cover-photo::before {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      width: 43px;
+      height: 15px;
+      border: 1px solid #e1b54b;
+      border-radius: 3px;
+      background: #f9d776d9;
+      content: "";
+      transform: translateX(-50%) rotate(-5deg);
+    }
+    .work { position: relative; }
+    .work::before {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      width: 38px;
+      height: 14px;
+      border: 1px solid #dfb851;
+      border-radius: 3px;
+      background: #f9db7a;
+      content: "";
+      opacity: .9;
+      transform: translateX(-50%) rotate(2deg);
+    }
+    .work::after {
+      position: absolute;
+      top: 14px;
+      right: 15px;
+      display: grid;
+      width: 35px;
+      height: 35px;
+      place-items: center;
+      border: 1px solid #d5d4cb;
+      border-radius: 50%;
+      background: #fff8df;
+      box-shadow: 2px 3px 0 #e1d8c8;
+      content: "🌾";
+      font-size: 1.1rem;
+      transform: rotate(8deg);
+      transition: transform .25s;
+    }
+    .work:hover::after { transform: rotate(-8deg) scale(1.12); }
+    .work:nth-child(2)::after { background: #fff0f5; content: "🎵"; }
+    .work:nth-child(3)::after { background: #eef7ff; content: "✍️"; }
+    .work:nth-child(4)::after { background: #f5f0ff; content: "🩺"; }
+    .work:nth-child(5)::after { background: #eaf7ed; content: "🏞️"; }
+    .work h3 { padding-right: 42px; }
+    .cover-photo { animation: float-photo 4s ease-in-out infinite; }
+    @keyframes float-photo {
+      0%, 100% { transform: translateX(-50%) rotate(3deg); }
+      50% { transform: translateX(-50%) translateY(-5px) rotate(1deg); }
+    }
+    .reading-progress {
+      position: fixed;
+      z-index: 20;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 7px;
+      background: #143f6b;
+      box-shadow: 0 2px 7px #0e2e4c70;
+      pointer-events: none;
+    }
+    .reading-progress span {
+      display: block;
+      width: var(--progress, 0%);
+      height: 100%;
+      background: linear-gradient(90deg, #f8d359, #f184ad, #74c1e6, #a9d8bd);
+      transition: width .12s linear;
+    }
+    .reading-progress::after {
+      position: absolute;
+      top: -8px;
+      left: var(--progress, 0%);
+      content: "✏️";
+      font-size: 1.1rem;
+      filter: drop-shadow(1px 2px 1px #16385268);
+      transform: translateX(-50%) rotate(-35deg);
+    }
+    .full-text details[open] summary { background: #eaf5ff; }
+    .documents details[open] summary { background: #fff5d5; }
+    .document-frame { background: #eaf2f8; }
+    @media (max-width: 560px) {
+      .learning-passport { grid-template-columns: 1fr; gap: 8px; }
+      .passport-stamp { min-height: 68px; }
+      .section:not(.reflection)::before { right: 22px; }
+      .work::after { top: 10px; right: 9px; width: 30px; height: 30px; font-size: .95rem; }
+      .work h3 { padding-right: 34px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cover-photo { animation: none; }
+      .work::after { transition: none; }
+      .reading-progress span { transition: none; }
+    }
     @media (max-width: 560px) {
       .page { width: calc(100% - 16px); margin: 8px auto; }
       .cover { min-height: 590px; padding: 32px 18px; border-width: 6px; }
@@ -794,6 +970,7 @@
   </style>
 </head>
 <body>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
   <main class="page">
     <header class="cover" id="simula">
       <div class="cover-copy">
@@ -829,6 +1006,11 @@
         <a href="#peer-evaluation"><b>06</b> Peer evaluation</a>
         <a href="#ebidensya"><b>07</b> Mga orihinal na dokumento</a>
       </div>
+      <div class="learning-passport" aria-label="Mga layunin ng portfolio">
+        <div class="passport-stamp"><span aria-hidden="true">✎</span><strong>PAGSULAT</strong><small>Pagpapahayag ng ideya</small></div>
+        <div class="passport-stamp"><span aria-hidden="true">⌕</span><strong>PAGSUSURI</strong><small>Pananaliksik at pag-unawa</small></div>
+        <div class="passport-stamp"><span aria-hidden="true">✦</span><strong>PAGNINILAY</strong><small>Paglago bilang mamamayan</small></div>
+      </div>
     </section>
 
     <section class="section" id="mga-akda">
@@ -840,6 +1022,7 @@
           <div>
             <h3>“Ang Bigat ng Bawat Butil”</h3>
             <p>Talumpati tungkol sa pagtaas ng presyo ng pagkain, epekto ng implasyon sa mga mamamayan, kalagayan ng mga magsasaka, at pananagutan ng mga namumuno.</p>
+            <span class="work-tag">Talumpati</span>
           </div>
         </article>
         <article class="work">
@@ -847,6 +1030,7 @@
           <div>
             <h3>Mga Munting Tinig</h3>
             <p>Sinematikong sinopsis na nagpapakilala sa kuwento at pangunahing diwa ng pelikula.</p>
+            <span class="work-tag">Sinopsis ng Pelikula</span>
           </div>
         </article>
         <article class="work">
@@ -854,6 +1038,7 @@
           <div>
             <h3>“Tinta at Pangarap”</h3>
             <p>Paglalarawan sa buhay at mga mithiin ni Althea M. Lagazon.</p>
+            <span class="work-tag">Talambuhay</span>
           </div>
         </article>
         <article class="work">
@@ -861,6 +1046,7 @@
           <div>
             <h3>Talambuhay ni Dr. Fe del Mundo</h3>
             <p>Pagkilala sa ambag ng natatanging doktor sa pangangalaga sa kalusugan ng mga bata sa Pilipinas.</p>
+            <span class="work-tag">Talambuhay</span>
           </div>
         </article>
         <article class="work">
@@ -868,6 +1054,7 @@
           <div>
             <h3>Tung-ab Lagoon</h3>
             <p>Personal na sanaysay tungkol sa lawa sa Floridablanca, Pampanga at sa mga karanasang iniugnay rito ng may-akda.</p>
+            <span class="work-tag">Sanaysay</span>
           </div>
         </article>
       </div>
@@ -1128,5 +1315,16 @@
       Isang portfolio ng pagkatuto, pananagutan, at patuloy na paglago.
     </footer>
   </main>
+  <script>
+    const progressTrack = document.querySelector(".reading-progress");
+    const updateReadingProgress = () => {
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollableHeight > 0 ? Math.min(window.scrollY / scrollableHeight, 1) : 0;
+      progressTrack.style.setProperty("--progress", `${progress * 100}%`);
+    };
+    window.addEventListener("scroll", updateReadingProgress, { passive: true });
+    window.addEventListener("resize", updateReadingProgress);
+    updateReadingProgress();
+  </script>
 </body>
 </html>
