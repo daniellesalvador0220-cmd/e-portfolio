@@ -468,6 +468,8 @@
       .cover-meta { gap: 7px; }
       .cover-meta span { font-size: .77rem; }
       .contents, .members { grid-template-columns: 1fr; }
+      .writing-photo-grid { grid-template-columns: 1fr; }
+      .writing-photo img { height: 210px; }
       .topbar { align-items: flex-start; flex-direction: column; }
       .work { grid-template-columns: 38px 1fr; gap: 12px; }
       .document-frame { height: 480px; }
@@ -724,6 +726,46 @@
     }
     .tags li { border: 1px solid #c1d9eb; border-radius: 4px; background: #eaf5ff; color: #205a8d; }
     .tags li:nth-child(2n), .tags li:nth-child(3n) { border-color: #eed0dd; background: #fff0f6; color: #874b69; }
+    .writing-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 22px 0 2px;
+    }
+    .writing-photo {
+      margin: 0;
+      padding: 6px 6px 9px;
+      border: 1px solid #d8d4c7;
+      background: #fff;
+      box-shadow: 3px 4px 0 #ddd4c4;
+      transform: rotate(-1deg);
+    }
+    .writing-photo:nth-child(even) { transform: rotate(1deg); }
+    .writing-photo img { display: block; width: 100%; height: 150px; object-fit: cover; }
+    .writing-photo figcaption {
+      margin-top: 7px;
+      color: #4e6675;
+      font-size: .72rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .writing-page { min-height: 520px; }
+    .writing-page .writing-lead {
+      max-width: 720px;
+      margin-bottom: 18px;
+      color: #52645f;
+      font-size: 1.02rem;
+    }
+    .writing-page .writing-quote {
+      margin: 18px 0;
+      padding: 14px 18px;
+      border-left: 5px solid #e8b848;
+      background: #fff8df;
+      color: #294e62;
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      font-style: italic;
+    }
     .reflection {
       border: 1px solid #e2cb83 !important;
       border-radius: 5px;
@@ -999,12 +1041,17 @@
       <h2>Pagkatuto sa bawat pahina</h2>
       <p class="intro">Ang portfolio na ito ay kalipunan ng mga sulatin, pananaliksik, at pagninilay na nagpapakita ng aming pag-unlad sa paggamit ng wikang Filipino. Bawat akda ay pagkakataong magsuri, magpahayag, at matuto mula sa mga karanasan at ideyang mahalaga sa aming komunidad.</p>
       <div class="contents" aria-label="Talaan ng nilalaman">
-        <a href="#mga-akda"><b>02</b> Mga piling akda</a>
-        <a href="#pananaliksik"><b>03</b> Pananaliksik</a>
-        <a href="#pagninilay"><b>04</b> Personal na pagninilay</a>
-        <a href="#pangkat"><b>05</b> Pahayag at pangkat</a>
-        <a href="#peer-evaluation"><b>06</b> Peer evaluation</a>
-        <a href="#ebidensya"><b>07</b> Mga orihinal na dokumento</a>
+        <a href="#talumpati"><b>02</b> Talumpati</a>
+        <a href="#sinopsis"><b>03</b> Sinopsis</a>
+        <a href="#talambuhay-althea"><b>04</b> Talambuhay ni Althea</a>
+        <a href="#talambuhay-fe"><b>05</b> Talambuhay ni Dr. Fe del Mundo</a>
+        <a href="#sanaysay"><b>06</b> Sanaysay</a>
+        <a href="#abstrak"><b>07</b> Abstrak</a>
+        <a href="#pananaliksik-buong"><b>08</b> Buong pananaliksik</a>
+        <a href="#centerfold"><b>09</b> Centerfold</a>
+        <a href="#pagninilay"><b>10</b> Repleksyon</a>
+        <a href="#pangkat"><b>11</b> Dahon ng pagpapatibay</a>
+        <a href="#peer-evaluation"><b>12</b> Peer evaluation</a>
       </div>
       <div class="learning-passport" aria-label="Mga layunin ng portfolio">
         <div class="passport-stamp"><span aria-hidden="true">✎</span><strong>PAGSULAT</strong><small>Pagpapahayag ng ideya</small></div>
@@ -1013,7 +1060,7 @@
       </div>
     </section>
 
-    <section class="section" id="mga-akda">
+    <section class="section" id="mga-akda" hidden>
       <p class="section-label">02 · Mga Sulatin</p>
       <h2>Mga piling akda</h2>
       <div class="work-list">
@@ -1141,7 +1188,77 @@
       </div>
     </section>
 
-    <section class="section" id="pananaliksik">
+    <section class="section writing-page" id="talumpati">
+      <p class="section-label">02 · Talumpati</p>
+      <h2>Ang Bigat ng Bawat Butil</h2>
+      <p class="writing-lead">Isang talumpati tungkol sa implasyon, mahal na pagkain, kalagayan ng magsasaka, at pananagutan sa kapakanan ng mamamayan.</p>
+      <p class="writing-quote">“Ang tunay na lakas ng isang bansa ay hindi nasusukat sa dami ng makapangyarihang taong namumuno rito, kundi sa dignidad at kapakanan ng mga taong bumubuo rito.”</p>
+      <div class="writing-photo-grid">
+        <figure class="writing-photo"><img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=700&q=80" alt="Palayan at ani ng bigas"><figcaption>Mga magsasaka at ani</figcaption></figure>
+        <figure class="writing-photo"><img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=700&q=80" alt="Pamilihan at mga gulay"><figcaption>Presyo sa pamilihan</figcaption></figure>
+        <figure class="writing-photo"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80" alt="Pagkukuhang ng hapag-kainan"><figcaption>Hapag-kainan ng pamilya</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section writing-page" id="sinopsis">
+      <p class="section-label">03 · Sinopsis</p>
+      <h2>Mga Munting Tinig</h2>
+      <p>Bitbit ang pusong puno ng pangarap at pag-asa, pinili ng bagong gurong si Melinda Santiago na magturo sa liblib at salat na baryo ng Malawig, at tinalikuran ang pangako ng mas maginhawang buhay sa ibang bansa. Sa kanyang pagdating, bumungad agad sa kanya ang mapait na realidad ng kahirapan: mga sirang silid-aralan, kakulangan sa mga aklat, at mga batang mas pinipiling magbanat ng buto sa bukid kaysa pumasok sa eskwela.</p>
+      <p>Naging instrumento siya upang mapukaw ang kanilang mga pag-asa dahil ginamit ni Melinda ang mahika at kapangyarihan ng musika. Binuo niya ang isang koro at hinikayat ang mga mag-aaral, lalo na ang magkapatid na Popoy at Obet, na sumali sa isang panrehiyong patimpalak. Unti-unting nagliwanag ang kanilang mundo at natuto silang mangarap nang matayog.</p>
+      <p>Matapos ang pagpanaw ni Popoy, pinili nilang gawing lakas ang kanilang matinding pighati. Sa tulong ng komunidad, inialay nila ang bawat nota at kanta para sa yumaong kaibigan at nakamit ang tagumpay. Pinatunayan ng mga munting tinig na ang edukasyon at paniniwala sa kakayahan ng bawat bata ang magsisilbing liwanag sa gitna ng dilim.</p>
+      <div class="writing-photo-grid">
+        <figure class="writing-photo"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=80" alt="Silid-aralan"><figcaption>Silid-aralan</figcaption></figure>
+        <figure class="writing-photo"><img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=700&q=80" alt="Mga kabataan"><figcaption>Mag-aaral at komunidad</figcaption></figure>
+        <figure class="writing-photo"><img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=700&q=80" alt="Musika at pagkakaisa"><figcaption>Musika at pag-asa</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section writing-page" id="talambuhay-althea">
+      <p class="section-label">04 · Talambuhay</p>
+      <h2>Tinta at Pangarap: Althea M. Lagazon</h2>
+      <p>Si Althea M. Lagazon, mas kilala bilang “Thea,” ay kasalukuyang nag-aaral sa Baitang 12 STEM-A ng La Verdad Christian College. Nagsimula ang kaniyang paglalakbay sa campus journalism sa Lourdes Elementary School, kung saan naging Feature Writer siya mula Baitang 1 hanggang Baitang 6 at lumahok sa Division at Regional Schools Press Conferences. Mula Baitang 10 hanggang kasalukuyan, pinili niya ang larangan ng Sports Writing at humahawak ngayon bilang Sports Editor ng publication.</p>
+      <p>Para kay Althea, ang pamamahayag ay hindi lamang tungkol sa pagsusulat kundi tungkol sa pagbibigay-kaalaman, paglalahad ng katotohanan, at pagbibigay-halaga sa bawat kuwentong nararapat marinig. Pangarap niyang tahakin ang arkitektura habang patuloy na pinagyayaman ang kaniyang hilig sa pagsusulat. Sa bawat salitang kaniyang isinusulat, isinasabuhay niya na ang mamamahayag ay tagapaghatid din ng kuwentong may kabuluhan.</p>
+      <div class="writing-photo-grid">
+        <figure class="writing-photo"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=700&q=80" alt="Pagsusulat"><figcaption>Pagsusulat at paggawa</figcaption></figure>
+        <figure class="writing-photo"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=700&q=80" alt="Pangkat ng mag-aaral"><figcaption>Mag-aaral at pangkat</figcaption></figure>
+        <figure class="writing-photo"><img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=700&q=80" alt="Campus"><figcaption>Sa loob ng paaralan</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section writing-page" id="talambuhay-fe">
+      <p class="section-label">05 · Talambuhay</p>
+      <h2>Propesyonal na Pagkakakilanlan ni Dr. Fe del Mundo</h2>
+      <p>Ipinanganak si Dr. Fe Villanueva del Mundo noong Nobyembre 27, 1911, sa Intramuros, Maynila. Nagtapos siyang valedictorian sa University of the Philippines College of Medicine noong 1933 at nagpatuloy ng pag-aaral at pagsasanay sa Estados Unidos. Bumalik siya sa Pilipinas upang gamitin ang kaniyang kaalaman sa paglilingkod sa mga batang nangangailangan ng tulong.</p>
+      <p>Noong 1957, itinatag niya ang Children’s Medical Center at nagdisenyo ng abot-kayang incubator na gawa sa kawayan upang makatulong sa pag-aalaga ng mga bagong silang na sanggol. Natanggap niya ang Ramon Magsaysay Award noong 1977 at ginawaran ng titulong National Scientist noong 1980. Pinatunayan niya na ang kaalaman at kakayahan ay nagiging higit na mahalaga kapag inilalaan sa buhay at kapakanan ng iba.</p>
+      <div class="writing-photo-grid">
+        <figure class="writing-photo"><img src="https://images.unsplash.com/photo-1516841273335-e39b37888115?auto=format&fit=crop&w=700&q=80" alt="Doktor at pasyente"><figcaption>Serbisyong pangkalusugan</figcaption></figure>
+        <figure class="writing-photo"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=700&q=80" alt="Medikal na kagamitan"><figcaption>Pangangalaga sa mga bata</figcaption></figure>
+        <figure class="writing-photo"><img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=700&q=80" alt="Sanggol at tagapag-alaga"><figcaption>Malasakit at pagpaparaya</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section writing-page" id="sanaysay">
+      <p class="section-label">06 · Sanaysay</p>
+      <h2>Kung Saan Nagpapahinga ang Isipan: Tung-ab Lagoon</h2>
+      <p>May mga lugar na hindi kailangang maging tanyag upang maging karapat-dapat puntahan. Minsan, sapat na ang taglay nitong likas na ganda upang pansamantalang makalimutan ang ingay at pagod ng pang-araw-araw na buhay. Isa sa mga lugar na nag-iwan ng magandang alaala sa akin ay ang Tung-ab Lagoon sa Camachile, Floridablanca, Pampanga.</p>
+      <p>Sa malinaw at umaagos na tubig, luntiang kabundukan, at sariwang hanging tila nag-aanyaya sa pahinga, malayo ang lugar sa karaniwang ingay ng lungsod. Hindi lamang ang tanawin ang nagbigay-kulay sa pagbisita kundi ang paglangoy, paglalakad, kuwentuhan, at pagkukuhanan ng mga larawan kasama ang mga kaklase. Sa bawat tawanan at biruan, nabuo ang mga sandaling hindi kayang tumbasan ng simpleng pagbisita lamang sa isang lugar.</p>
+      <div class="writing-photo-grid">
+        <figure class="writing-photo"><img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=700&q=80" alt="Lawa at bundok"><figcaption>Likas na ganda</figcaption></figure>
+        <figure class="writing-photo"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=80" alt="Tanawing pangkalikasan"><figcaption>Pampanga at kalikasan</figcaption></figure>
+        <figure class="writing-photo"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80" alt="Malinaw na tubig"><figcaption>Pahinga at kasiyahan</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section writing-page" id="abstrak">
+      <p class="section-label">07 · Abstrak</p>
+      <h2>Sanayang-Aklat sa Pagpapalawak ng Talasalitaan</h2>
+      <p class="writing-lead"><strong>Sanayang-Aklat: Epekto sa Pagpapalawak ng Talasalitaan at Pagpapaunlad ng Kasanayan sa Pag-Unawa sa Pagbasa ng mga Mag-Aaral.</strong></p>
+      <p>Nagsiyasat ang pag-aaral sa bisa ng sanayang-aklat sa pagpapalawak ng talasalitaan at pagpapaunlad ng pag-unawa sa pagbasa ng 109 mag-aaral sa Baitang 9 ng Naga City Science High School. Gamit ang deskriptibo-komparatibong disenyo at pre-test/post-test, umakyat ang pangkalahatang mean mula 12.78 (Umuunlad) tungo sa 17.38 (Masinop). Ang paired t-test ay nakapagtala ng makabuluhang pagkakaiba (t = 15.34, p = 0.000), at ang Cohen’s d na 1.25 ay nagturo sa malaking epekto ng interbensiyon.</p>
+      <p><strong>Konklusyon:</strong> Naging mabisa ang ADDIE-based na sanayang-aklat sa pagpapalawak ng talasalitaan at pagpapalalim ng pag-unawa sa pagbasa.</p>
+      <p><strong>Mga susing-salita:</strong> sanayang-aklat, talasalitaan, pag-unawa sa pagbasa, ADDIE Model.</p>
+    </section>
+
+    <section class="section" id="pananaliksik" hidden>
       <p class="section-label">03 · Akademikong Pananaliksik</p>
       <h2>Pag-aaral at pagtuklas</h2>
       <div class="research-card">
@@ -1212,18 +1329,52 @@
       </div>
     </section>
 
+    <section class="section" id="pananaliksik-buong">
+      <p class="section-label">08 · Pananaliksik</p>
+      <h2>Buong Presentasyon ng Pananaliksik</h2>
+      <p class="intro">Pamagat: <strong>Sanayang-Aklat: Epekto sa Pagpapalawak ng Talasalitaan at Pagpapaunlad ng Kasanayan sa Pag-Unawa sa Pagbasa ng mga Mag-Aaral</strong></p>
+      <div class="research-card">
+        <h3>Layunin at Suliranin</h3>
+        <p>Siyasatin ang bisa ng isang lokal at kontekstwalisadong sanayang-aklat sa pagpapalawak ng talasalitaan at pagpapaunlad ng komprehensiyon sa pagbasa ng mga mag-aaral sa Baitang 9.</p>
+        <h3>Disenyo at Kalahok</h3>
+        <p>Deskriptibo-komparatibong disenyo; 109 mag-aaral mula sa tatlong seksiyon ng Naga City Science High School; purposive sampling; pre-test at post-test.</p>
+        <h3>Metodolohiya</h3>
+        <p>Teacher-made test na binalidahan ng mga eksperto, ADDIE Model sa disenyo ng kagamitang pampagtuturo, at pagsusuring Mean, Standard Deviation, paired t-test, at Cohen’s d.</p>
+        <h3>Mga Natuklasan</h3>
+        <p>Ang kabuuang mean ay tumaas mula 12.78 tungo sa 17.38. Umunlad ang bilang mula “Umuunlad” sa pre-test tungo sa “Masinop” sa post-test. Makabuluhan ang pagkakaiba (t = 15.34, p = 0.000), na may malaking effect size (d = 1.25).</p>
+        <h3>Konklusyon at Rekomendasyon</h3>
+        <p>Mabisang interbensiyonal na kagamitan ang sanayang-aklat. Inirerekomenda ang malawakang paggamit nito sa Baitang 9, patuloy na pagsubok sa iba pang antas, at lokalisasyon ng mga aralin ayon sa kapaligiran at pangangailangan ng mga mag-aaral.</p>
+        <ul class="tags"><li>ADDIE Model</li><li>Talasalitaan</li><li>Pag-unawa sa pagbasa</li><li>109 kalahok</li></ul>
+      </div>
+    </section>
+
+    <section class="section writing-page" id="centerfold">
+      <p class="section-label">09 · Centerfold</p>
+      <h2>Pampanga: Angking Ganda at Yaman</h2>
+      <p class="writing-lead">Malikhaing lakbay-sanaysay na nagpapakita ng tanawin, kultura, at yaman ng mga komunidad sa Pampanga.</p>
+      <div class="writing-photo-grid">
+        <figure class="writing-photo"><img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=700&q=80" alt="Tanawing pang-Pampanga"><figcaption>Kalikasang Pilipino</figcaption></figure>
+        <figure class="writing-photo"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80" alt="Lawa at pamayanan"><figcaption>Buhay at pamayanan</figcaption></figure>
+        <figure class="writing-photo"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=700&q=80" alt="Likas na tanawin"><figcaption>Angking ganda at yaman</figcaption></figure>
+      </div>
+      <p class="writing-quote">“Ang ganda ng isang lugar ay hindi lamang nasa tanawin; nasa tao, kultura, at alaala ring bumubuo rito.”</p>
+    </section>
+
     <section class="section reflection" id="pagninilay">
-      <p class="section-label">04 · Pagninilay</p>
+      <p class="section-label">10 · Repleksyon</p>
       <h2>Ang Aking Paglago Bilang Manunulat at Mamamayan</h2>
       <p>Sa paggawa ng mga gawaing ito, mas nakilala ko ang sarili ko bilang isang manunulat. Napagtanto kong hindi sapat ang pagkakaroon ng magagandang ideya kung hindi ko kayang ipahayag ang mga ito nang maayos. May mga pagkakataong nahirapan akong maghanap ng tamang mga salita o ayusin ang aking mga ideya, ngunit sa bawat gawain ay mas natutuhan kong maging maingat at mapanuri. Sinikap kong panindigan ang aking mga isinulat, gumamit ng tamang impormasyon, at maging tapat sa aking sariling pananaw. Nais ko ring maisabuhay ang mga aral ni Kristo sa pamamagitan ng pagiging makatarungan, maunawain, at magalang sa iba. Higit sa lahat, gusto kong gamitin ang pagsusulat hindi lamang para sa mga gawaing pampaaralan kundi bilang paraan upang maibahagi ang aking mga iniisip at makapagbigay ng bagong pananaw sa ibang tao.</p>
       <p>Matapos ang gawaing ito, nais kong maging isang manunulat na hindi natatakot magpahayag ng sariling saloobin, ngunit marunong ding makinig at umunawa sa iba. Bilang mamamayan, nais kong maging responsable sa mga salitang ginagamit ko at sa mga impormasyong ibinabahagi ko. Alam kong marami pa akong kailangang matutuhan, ngunit nais kong patuloy na pagbutihin ang aking kakayahan at gamitin ito sa paraang may kabuluhan sa iba.</p>
+      <p>Naunawaan ko na ang bawat uri ng sulatin ay may tiyak na layunin at paraan ng pagpapahayag. Ang talumpati ay nangangailangan ng malinaw na panawagan, ang sinopsis ng maayos na pagkilala sa diwa ng kuwento, ang talambuhay ng makatotohanang paglalarawan sa pagkatao at ambag, ang sanaysay ng personal at malalim na pagninilay, at ang abstrak at pananaliksik ng lohika, katumpakan, at patunay. Dahil dito, naging mas maingat ako sa pagpili ng salita at pagsasaayos ng datos.</p>
+      <p>Natutuhan ko rin na ang pagtutulungan sa pangkat ay mahalaga. Sa pamamagitan ng pagbabahagi ng gawain, pakikinig sa puna, at pagwawasto ng isa’t isa, nabuo ang mas organisado at responsableng produkto. Naramdaman ko ang halaga ng pagiging makatarungan sa bawat miyembro at ng pagsunod sa mga tungkulin at takdang panahon.</p>
       <p class="reflection-end">“Gamitin ang pagsusulat upang magbahagi, umunawa, at magbigay-kabuluhan.”</p>
     </section>
 
     <section class="section" id="pangkat">
-      <p class="section-label">05 · Pahayag ng Pangkat</p>
+      <p class="section-label">11 · Dahon ng Pagpapatibay</p>
       <h2>Dahon ng Pagpapatibay</h2>
       <p>Ang portfolio ay pinagtibay ng pangkat ng 12-STEM A. Nasa orihinal na nilagdaang dokumento ang buong pahayag, mga lagda, at iba pang impormasyong kaugnay ng pagpapatibay.</p>
+      <iframe class="document-frame" src="Dahon ng Pagpapatibay.pdf" title="Orihinal na Dahon ng Pagpapatibay na may lagda"></iframe>
       <h3>Mga kasapi</h3>
       <ol class="members">
         <li>Kristof Andrei Lacap</li>
@@ -1240,7 +1391,7 @@
     </section>
 
     <section class="section" id="peer-evaluation">
-      <p class="section-label">06 · Pagsusuri ng Pangkat</p>
+      <p class="section-label">12 · Peer Evaluation</p>
       <h2>Peer Evaluation</h2>
       <p>Maglagay ng puntos batay sa kontribusyon ng bawat miyembro sa pagsasagawa ng panukalang proyekto, mula sa pagpaplano hanggang sa implementasyon nito. Pinakamataas na iskor: 50 puntos bawat miyembro.</p>
       <h3>Gabay sa pagmamarka</h3>
@@ -1278,7 +1429,7 @@
       <p>Sa orihinal na form, nakalaan ang puwang para sa maikli at makabuluhang feedback tungkol sa ambag ng bawat miyembro at maaari pa niyang pagbutihin. Blangko ang mga feedback field at pangalan ng evaluator sa dokumentong ibinigay.</p>
     </section>
 
-    <section class="section" id="ebidensya">
+    <section class="section" id="ebidensya" hidden>
       <p class="section-label">07 · Kalakip</p>
       <h2>Mga orihinal na dokumento</h2>
       <p class="intro">Naka-embed dito ang buong mga PDF upang mapanatili sa portfolio ang mga orihinal na sulatin, pahayag, lagda, pamantayan, at talaan ng pagsusuri.</p>
