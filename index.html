@@ -135,8 +135,11 @@ h3{margin:0 0 8px;color:#24577f;font-size:1.25rem}
 .reflection-tab p{margin:0;color:#405862;font-size:.92rem;text-align:left}
 
 /* MEMBERS / DOCS */
-.approval-pages{display:grid;gap:18px}
-.approval-pages h3{margin:18px 0 8px}
+.approval-pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+.approval-card{position:relative;margin:0;padding:10px;border:1px solid #cfc9b8;border-radius:6px;background:#fffdf6;box-shadow:4px 6px 0 #ddd4c4}
+.approval-card h3{margin:0 0 10px;color:#175f9f;text-align:center}
+.approval-image{display:block;width:100%;height:auto;max-height:none;margin:0 auto;border:1px solid #d6d0c2;background:#fff;object-fit:contain;cursor:zoom-in;box-shadow:0 5px 14px #102f4b25}
+.approval-card::before{position:absolute;top:-10px;left:50%;z-index:2;width:64px;height:18px;border-radius:3px;background:repeating-linear-gradient(45deg,#f6d66fcc 0 7px,#ffffffaa 7px 14px);content:"";transform:translateX(-50%) rotate(-3deg)}
 .document-frame{display:block;width:100%;height:620px;border:1px solid var(--line);background:#eaf2f8}
 .members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin:22px 0 0;padding:0;list-style:none;counter-reset:member}
 .members li{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #ddd5c5;border-top:6px solid #83b9d1;border-radius:3px;background:#fffef9;box-shadow:2px 3px 0 #ddd4c4;font:.95rem var(--hand);transform:rotate(-.4deg)}
@@ -176,7 +179,7 @@ h3{margin:0 0 8px;color:#24577f;font-size:1.25rem}
 h1{font-size:clamp(1.65rem,6.4vw,2.1rem)}
 .cover-photo{top:70px;width:132px}.cover-photo img{height:70px}.cover-photo figcaption{font-size:.45rem}
 .section{margin:10px 0;padding:46px 22px 34px}
-.contents,.members,.reflection-tabs,.writing-photo-grid,.learning-passport{grid-template-columns:1fr}
+.contents,.members,.reflection-tabs,.writing-photo-grid,.learning-passport,.approval-pages{grid-template-columns:1fr}
 .writing-photo img{height:210px}
 .document-frame{height:480px}
 }
@@ -214,9 +217,9 @@ h1{font-size:clamp(1.65rem,6.4vw,2.1rem)}
     <a href="#talambuhay-althea"><b>04</b> Talambuhay ni Althea</a>
     <a href="#talambuhay-fe"><b>05</b> Talambuhay ni Dr. Fe del Mundo</a>
     <a href="#sanaysay"><b>06</b> Sanaysay</a>
-    <a href="#abstrak"><b>07</b> Abstrak</a>
-    <a href="#pananaliksik-buong"><b>08</b> Buong pananaliksik</a>
-    <a href="#centerfold"><b>09</b> Centerfold</a>
+    <a href="#centerfold"><b>07</b> Lakbay-Sanaysay / Centerfold</a>
+    <a href="#abstrak"><b>08</b> Abstrak</a>
+    <a href="#pananaliksik-buong"><b>09</b> Buong pananaliksik</a>
     <a href="#pagninilay"><b>10</b> Repleksyon</a>
     <a href="#pangkat"><b>11</b> Dahon ng pagpapatibay</a>
     <a href="#peer-evaluation"><b>12</b> Peer evaluation</a>
@@ -236,7 +239,7 @@ h1{font-size:clamp(1.65rem,6.4vw,2.1rem)}
   <div class="writing-photo-grid">
     <figure class="writing-photo"><img src="talumpati-farmer.jpg" alt="Magsasakang Pilipino sa palayan"><figcaption>Mga magsasaka at ang halaga ng produksyon</figcaption></figure>
     <figure class="writing-photo"><img src="talumpati-market.jpg" alt="Traditional rice stall sa palengke"><figcaption>Presyo ng bigas sa palengke</figcaption></figure>
-    <figure class="writing-photo"><img src="talumpati-family.jpg" alt="Pagkain sa hapag-kainan"><figcaption>Hapag-kainan at badyet ng pamilyang Pilipino</figcaption></figure>
+    <figure class="writing-photo"><img src="talumpati-family.png?v=20261128" alt="Pagkain at pangunahing pangangailangan sa hapag-kainan"><figcaption>Hapag-kainan at badyet ng pamilyang Pilipino</figcaption></figure>
   </div>
   <div class="talumpati-text" style="margin-top:28px">
     <p>Ang bigas ay maaaring sukatin sa kilo, ang pera ay maaaring bilangin sa piso, at ang presyo ay maaaring ilagay sa mga karatula sa palengke. Ngunit paano natin susukatin ang pag-aalala ng isang magulang na hindi alam kung sapat pa ba ang kaniyang pera para sa hapunan?</p>
@@ -314,15 +317,15 @@ h1{font-size:clamp(1.65rem,6.4vw,2.1rem)}
 </section>
 
 <section class="section" id="talambuhay-althea">
-  <p class="section-label">04 · Talambuhay</p>
+  <p class="section-label">04 · Bionote</p>
   <h2>Tinta at Pangarap: Althea M. Lagazon</h2>
   <p>Sa bawat salitang isinusulat, may kuwentong naghihintay na maibahagi. Para kay Althea M. Lagazon na mas kilala bilang “Thea,” ang pagsusulat ay hindi lamang isang kasanayan, kundi isang hilig na patuloy na humuhubog sa kaniyang pagkatao bilang mag-aaral at mamamahayag. Kasalukuyan siyang nag-aaral sa Baitang 12 STEM-A ng La Verdad Christian College, kung saan nagsisilbi siyang Sports Editor ng publikasyon ng paaralan.</p>
   <p>Nagsimula ang kaniyang paglalakbay sa campus journalism noong siya ay nag-aaral pa sa Lourdes Elementary School. Mula Baitang 1 hanggang Baitang 6, naging Feature Writer siya at lumahok hanggang Division Schools Press Conference (DSPC) at dalawang Regional Schools Press Conference (RSPC). Mula Baitang 10 hanggang ngayon sa Baitang 12, pinili niyang tahakin ang larangan ng Sports Writing, kung saan patuloy niyang hinasa ang kaniyang kakayahan sa pagsasalaysay ng mga pangyayaring pampalakasan.</p>
   <p>Para kay Althea, ang pamamahayag ay hindi lamang tungkol sa pagsusulat, kundi tungkol din sa pagbibigay-kaalaman, paglalahad ng katotohanan, at pagbibigay-halaga sa bawat kuwentong nararapat marinig. Sa pagpasok niya sa kolehiyo, pangarap niyang tahakin ang larangan ng arkitektura habang patuloy pa ring pinagyayaman ang kaniyang hilig at pagmamahal sa pagsusulat.</p>
   <div class="writing-photo-grid">
-    <figure class="writing-photo"><img src="lvcc-1.jpg" alt="Totoong gusali at kapaligiran ng La Verdad Christian College"><figcaption>La Verdad Christian College</figcaption></figure>
-    <figure class="writing-photo"><img src="lvcc-2.jpg" alt="Totoong campus view ng La Verdad Christian College"><figcaption>Campus at pag-aaral</figcaption></figure>
-    <figure class="writing-photo"><img src="lvcc-3.jpg" alt="Totoong campus landscape ng La Verdad Christian College"><figcaption>Paglalakbay sa journalism at arkitektura</figcaption></figure>
+    <figure class="writing-photo"><img src="althea-award.jpg" alt="Althea na may medalya at tropeo"><figcaption>Pagkilala at medalya sa kompetisyon</figcaption></figure>
+    <figure class="writing-photo"><img src="althea-medals.jpg" alt="Mga medalya at kagamitang pangpribado ni Althea"><figcaption>Mga parangal at tagumpay</figcaption></figure>
+    <figure class="writing-photo"><img src="althea-press.jpg" alt="Si Althea kasama ang kapwa miyembro ng press"><figcaption>Campus journalism at pangkat na press</figcaption></figure>
   </div>
 </section>
 
@@ -354,7 +357,7 @@ h1{font-size:clamp(1.65rem,6.4vw,2.1rem)}
 </section>
 
 <section class="section" id="abstrak">
-  <p class="section-label">07 · Abstrak</p>
+  <p class="section-label">08 · Abstrak</p>
   <h2>Sanayang-Aklat sa Pagpapalawak ng Talasalitaan</h2>
   <p class="writing-lead"><strong>Sanayang-Aklat: Epekto sa Pagpapalawak ng Talasalitaan at Pagpapaunlad ng Kasanayan sa Pag-Unawa sa Pagbasa ng mga Mag-Aaral.</strong></p>
   <p>May-akda: Arlene G. Padrique at Fausto C. Romero Jr., PhD, Naga College Foundation Inc. Inilathala sa Volume 2, Issue 6 (2026), pahina 1494–1508, noong Hunyo 10, 2026. DOI: 10.5281/zenodo.20621099.</p>
@@ -381,7 +384,7 @@ h1{font-size:clamp(1.65rem,6.4vw,2.1rem)}
 </section>
 
 <section class="section" id="pananaliksik-buong">
-  <p class="section-label">08 · Pananaliksik</p>
+  <p class="section-label">09 · Pananaliksik</p>
   <h2>Buong Presentasyon ng Pananaliksik</h2>
   <p class="intro">Pamagat: <strong>Sanayang-Aklat: Epekto sa Pagpapalawak ng Talasalitaan at Pagpapaunlad ng Kasanayan sa Pag-Unawa sa Pagbasa ng mga Mag-Aaral</strong></p>
   <div class="research-card">
@@ -400,7 +403,7 @@ h1{font-size:clamp(1.65rem,6.4vw,2.1rem)}
 </section>
 
 <section class="section" id="centerfold">
-  <p class="section-label">09 · Centerfold</p>
+  <p class="section-label">07 · Lakbay-Sanaysay</p>
   <h2>Pampanga: Angking Ganda at Yaman</h2>
   <p class="writing-lead">Malikhaing lakbay-sanaysay na nagpapakita ng tanawin, kultura, at yaman ng mga komunidad sa Pampanga.</p>
   <div class="writing-photo-grid">
@@ -436,14 +439,46 @@ h1{font-size:clamp(1.65rem,6.4vw,2.1rem)}
 <section class="section" id="pangkat">
   <p class="section-label">11 · Dahon ng Pagpapatibay</p>
   <h2>Dahon ng Pagpapatibay</h2>
-  <p>Ang portfolio ay pinagtibay ng pangkat ng 12-STEM A. Nasa orihinal na nilagdaang dokumento ang buong pahayag, mga lagda, at iba pang impormasyong kaugnay ng pagpapatibay.</p>
+
+  <p>
+    Ang portfolio ay pinagtibay ng pangkat ng 12-STEM A.
+    Nasa orihinal na nilagdaang dokumento ang buong pahayag,
+    mga lagda, at iba pang impormasyong kaugnay ng pagpapatibay.
+  </p>
+
   <div class="approval-pages">
-    <div><h3>Pahina 1: Pahayag at mga kasapi</h3><iframe class="document-frame" src="Dahon ng Pagpapatibay.pdf#page=1&zoom=page-fit" title="Pahina 1 ng Dahon ng Pagpapatibay"></iframe></div>
-    <div><h3>Pahina 2: Lagda at pagpapatibay</h3><iframe class="document-frame" src="Dahon ng Pagpapatibay.pdf#page=2&zoom=page-fit" title="Pahina 2 ng Dahon ng Pagpapatibay na may lagda"></iframe></div>
+    <div class="approval-card">
+      <h3>Pahina 1: Pahayag at mga kasapi</h3>
+      <img
+        src="dahon-ng-pagpapatibay.png?v=20261128"
+        alt="Pahina 1 ng Dahon ng Pagpapatibay"
+        class="approval-image"
+      >
+    </div>
+
+    <div class="approval-card">
+      <h3>Pahina 2: Lagda at pagpapatibay</h3>
+      <img
+        src="lagdangpangkat.png?v=20261128"
+        alt="Pahina 2 ng Dahon ng Pagpapatibay na may lagda"
+        class="approval-image"
+      >
+    </div>
   </div>
+
   <h3 style="margin-top:24px">Mga kasapi</h3>
+
   <ol class="members">
-    <li>Kristof Andrei Lacap</li><li>Craig Florence Pabustan</li><li>EJ Bless Bungue</li><li>Marjorie Cassandra Gacayan</li><li>Althea Lagazon</li><li>Richelle Malano</li><li>Winn Thazhea Margate</li><li>Precious Rhian Sabid</li><li>Sophia Elijah Sumang</li><li>Praysie Ann Versoza</li>
+    <li>Kristof Andrei Lacap</li>
+    <li>Craig Florence Pabustan</li>
+    <li>EJ Bless Bungue</li>
+    <li>Marjorie Cassandra Gacayan</li>
+    <li>Althea Lagazon</li>
+    <li>Richelle Malano</li>
+    <li>Winn Thazhea Margate</li>
+    <li>Precious Rhian Sabid</li>
+    <li>Sophia Elijah Sumang</li>
+    <li>Praysie Ann Versoza</li>
   </ol>
 </section>
 
@@ -605,6 +640,9 @@ h1{font-size:clamp(1.65rem,6.4vw,2.1rem)}
   d.querySelectorAll(".frame").forEach((f) => f.addEventListener("click", () => {
     const i = f.querySelector("img");
     if (i.style.display !== "none") open(i.src, i.alt, f.dataset.hint);
+  }));
+  d.querySelectorAll(".approval-image").forEach((i) => i.addEventListener("click", () => {
+    open(i.src, i.alt, i.closest(".approval-card")?.querySelector("h3")?.textContent || i.alt);
   }));
   lb.addEventListener("click", () => lb.classList.remove("open"));
   d.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.classList.remove("open"); });
