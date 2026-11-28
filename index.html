@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="fil">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e7">
+  <meta name="description" content="Isang pang-edukasyong portfolio sa Filipino tungkol sa pagsulat, pananaliksik, at paglago bilang mamamayan.">
+  <title>Ang Aking Portfolio | Filipino sa Piling Larang</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fffdf7;
+      --canvas: #e9eee5;
+      --ink: #26363b;
+      --muted: #66757a;
+      --green: #28645a;
+      --green-dark: #173d47;
+      --gold: #f0bf4f;
+      --line: #e5e4d7;
+      --coral: #e88168;
+      --blue: #83b9d1;
+      --lilac: #b6a4d5;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 1px 1px, #b9cbbd 1px, transparent 1.5px) 0 0 / 24px 24px,
+        var(--canvas);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.7;
+    }
+    a { color: var(--green); }
+    .page {
+      width: min(100% - 32px, 850px);
+      margin: 28px auto;
+      overflow: hidden;
+      border: 1px solid #dcd7ca;
+      border-left: 10px solid #e4dccb;
+      border-radius: 12px;
+      background: var(--paper);
+      box-shadow: 0 22px 65px #203c3526, 0 3px 8px #203c3510;
+    }
+    .cover {
+      position: relative;
+      display: flex;
+      min-height: 640px;
+      align-items: flex-end;
+      padding: clamp(32px, 7vw, 72px);
+      overflow: hidden;
+      isolation: isolate;
+      color: white;
+      background:
+        linear-gradient(180deg, #173c3433 0%, #173c34a8 53%, #173c34f2 100%),
+        url("https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1400&auto=format&fit=crop&q=85") center 35% / cover,
+        var(--green-dark);
+    }
+    .cover::before {
+      position: absolute;
+      inset: 18px;
+      z-index: -1;
+      border: 2px solid #ffffff82;
+      border-radius: 8px;
+      content: "";
+      pointer-events: none;
+    }
+    .cover::after {
+      position: absolute;
+      top: 42px;
+      right: 46px;
+      display: grid;
+      width: 112px;
+      aspect-ratio: 1;
+      place-items: center;
+      padding: 18px;
+      border: 3px dashed #173d47a8;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 8px 20px #102e303d;
+      color: var(--green-dark);
+      content: "ARAL • SULAT\A AT LIKHA";
+      font-size: .73rem;
+      font-weight: 900;
+      line-height: 1.35;
+      text-align: center;
+      transform: rotate(9deg);
+      white-space: pre;
+    }
+    .cover-copy { position: relative; max-width: 610px; }
+    .eyebrow {
+      display: inline-block;
+      margin: 0 0 16px;
+      padding: 6px 12px;
+      border: 1px solid #ffffff69;
+      border-radius: 99px;
+      background: #153d3f82;
+      color: #ffe091;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { font-family: var(--serif); line-height: 1.2; }
+    h1 {
+      max-width: 580px;
+      margin: 0;
+      font-size: clamp(2.6rem, 8vw, 5rem);
+      font-weight: 500;
+      letter-spacing: -.045em;
+      text-shadow: 0 4px 24px #102d35a6;
+    }
+    .cover-subtitle { max-width: 480px; margin: 20px 0 0; font-size: 1.05rem; }
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 32px;
+      color: #fff9e9;
+      font-size: .86rem;
+    }
+    .cover-meta span {
+      padding: 6px 11px;
+      border: 1px solid #ffffff4d;
+      border-radius: 99px;
+      background: #153d3f78;
+    }
+    .cover-meta span::before { color: var(--gold); content: "✦ "; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px clamp(22px, 6vw, 56px);
+      border-bottom: 3px solid #e7d9a8;
+      background: #fffdf7ed;
+      box-shadow: 0 5px 16px #173d4710;
+      color: var(--green-dark);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      backdrop-filter: blur(12px);
+    }
+    .topbar a {
+      padding: 7px 10px;
+      border-radius: 99px;
+      text-decoration: none;
+      transition: background .2s, color .2s;
+    }
+    .topbar a:hover { background: #e5efe5; color: var(--green-dark); }
+    .section {
+      position: relative;
+      padding: clamp(38px, 7vw, 68px) clamp(24px, 8vw, 76px);
+      scroll-margin-top: 72px;
+    }
+    .section + .section { border-top: 1px dashed #d9dece; }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 14px;
+      padding: 5px 11px;
+      border: 1px solid #cfe0d1;
+      border-radius: 99px;
+      background: #edf5eb;
+      color: var(--green);
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .section-label::before { color: var(--coral); content: "✦"; font-size: .8rem; }
+    h2 {
+      position: relative;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 0 24px;
+      font-size: clamp(1.8rem, 5vw, 2.7rem);
+      font-weight: 500;
+    }
+    h2::after {
+      position: absolute;
+      right: 0;
+      bottom: -8px;
+      left: 0;
+      height: 5px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--gold), var(--coral) 70%, transparent);
+      content: "";
+      opacity: .8;
+    }
+    h3 { margin: 0 0 8px; color: var(--green-dark); font-size: 1.25rem; font-weight: 700; }
+    p { margin: 0 0 16px; }
+    .intro { max-width: 660px; color: #53635b; font-size: 1.04rem; }
+    .contents {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 30px;
+    }
+    .contents a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 50px;
+      padding: 13px 15px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      color: var(--ink);
+      font-size: .9rem;
+      font-weight: 650;
+      text-decoration: none;
+      box-shadow: 0 3px 10px #213c3310;
+      transition: border-color .2s, background .2s, transform .2s, box-shadow .2s;
+    }
+    .contents a:nth-child(6n + 1) { border-color: #d8e6d5; background: #f0f6ed; }
+    .contents a:nth-child(6n + 2) { border-color: #f1ddd5; background: #fff2ec; }
+    .contents a:nth-child(6n + 3) { border-color: #d8e6eb; background: #eef7fa; }
+    .contents a:nth-child(6n + 4) { border-color: #e5dff0; background: #f6f1fb; }
+    .contents a:nth-child(6n + 5) { border-color: #eee3bf; background: #fff9e6; }
+    .contents a:nth-child(6n) { border-color: #d6e8df; background: #eef8f3; }
+    .contents a:hover {
+      border-color: var(--green);
+      background: #fff;
+      box-shadow: 0 8px 18px #213c3320;
+      transform: translateY(-2px);
+    }
+    .contents b {
+      display: grid;
+      width: 31px;
+      height: 31px;
+      flex: 0 0 31px;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--coral);
+      font-family: var(--serif);
+      font-size: 1rem;
+      box-shadow: 0 2px 6px #213c3312;
+    }
+    .work-list { display: grid; gap: 0; }
+    .full-text { margin-top: 24px; }
+    .full-text details { margin-top: 12px; }
+    .full-text summary { background: #f8f6ef; }
+    .full-text-body { padding: 2px 22px 22px; }
+    .full-text-body p { margin: 0 0 14px; }
+    .full-text-body p:last-child { margin-bottom: 0; }
+    .full-text-body h4 {
+      margin: 22px 0 8px;
+      color: var(--green-dark);
+      font-family: var(--serif);
+      font-size: 1.08rem;
+    }
+    .full-text-body ul { padding-left: 22px; }
+    .full-text-body li { margin-bottom: 8px; }
+    .data-table-wrap { overflow-x: auto; margin: 20px 0; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    .data-table th, .data-table td { padding: 9px 10px; border: 1px solid var(--line); text-align: left; }
+    .data-table th { background: #edf2eb; color: var(--green-dark); }
+    .data-table tbody tr:nth-child(even) { background: #fbfaf5; }
+    .data-table td:not(:first-child) { text-align: center; }
+    .work {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 18px;
+      margin: 12px 0;
+      padding: 19px;
+      border: 1px solid #e8e7dc;
+      border-left: 5px solid var(--green);
+      border-radius: 9px;
+      background: #fff;
+      box-shadow: 0 4px 12px #203c3510;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .work:hover { box-shadow: 0 9px 20px #203c3518; transform: translateY(-2px); }
+    .work:nth-child(5n + 2) { border-left-color: var(--coral); }
+    .work:nth-child(5n + 3) { border-left-color: var(--blue); }
+    .work:nth-child(5n + 4) { border-left-color: var(--lilac); }
+    .work:nth-child(5n + 5) { border-left-color: var(--gold); }
+    .work-number {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 50%;
+      background: #f4edda;
+      color: var(--green-dark);
+      font-family: var(--serif);
+      font-size: 1.55rem;
+    }
+    .work p { margin: 0; color: var(--muted); }
+    .note {
+      margin-top: 24px;
+      padding: 17px 19px 17px 48px;
+      border: 1px solid #f1dfad;
+      border-left: 5px solid var(--gold);
+      border-radius: 8px;
+      background: #fff9e9;
+      color: #526057;
+      font-size: .92rem;
+      position: relative;
+    }
+    .note::before { position: absolute; top: 15px; left: 16px; content: "✎"; color: #c17a3c; font-size: 1.2rem; }
+    .research-card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(22px, 5vw, 36px);
+      border: 1px solid #d8e6df;
+      border-left: 6px solid var(--green);
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 100% 0, #e3f0e2 0, transparent 34%),
+        #f8fbf5;
+      box-shadow: 0 9px 22px #203c3510;
+    }
+    .research-card p:last-child { margin-bottom: 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+    .tags li {
+      padding: 5px 10px;
+      border-radius: 99px;
+      background: #e5eee7;
+      color: var(--green-dark);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    .tags li:nth-child(2n) { background: #fff0e9; color: #8a4c39; }
+    .tags li:nth-child(3n) { background: #edf0fb; color: #554b81; }
+    .reflection {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(24px, 6vw, 44px);
+      border: 0 !important;
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 90% 15%, #34645d 0, transparent 35%),
+        linear-gradient(135deg, #173d47, #1d5149);
+      color: #f8f5ec;
+      box-shadow: inset 0 0 0 2px #ffffff20, 0 12px 28px #173d4725;
+    }
+    .reflection::after {
+      position: absolute;
+      top: 16px;
+      right: 24px;
+      color: #ffffff19;
+      content: "✦";
+      font-size: clamp(4rem, 12vw, 8rem);
+      line-height: 1;
+      transform: rotate(12deg);
+    }
+    .reflection > * { position: relative; z-index: 1; }
+    .reflection .section-label { color: #e6bf68; }
+    .reflection h2 { color: white; }
+    .reflection p { color: #e7ebe4; }
+    .reflection p:last-child { margin-bottom: 0; }
+    .reflection .reflection-end {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #ffffff38;
+      color: #f2d58f;
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      font-style: italic;
+    }
+    .members {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 12px;
+      margin: 22px 0 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: member;
+    }
+    .members li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid #e7e6db;
+      border-radius: 8px;
+      background: #fbfaf5;
+      font-size: .91rem;
+    }
+    .members li::before {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      flex: 0 0 28px;
+      place-items: center;
+      border-radius: 50%;
+      background: #edf5eb;
+      color: var(--green);
+      content: counter(member, decimal-leading-zero);
+      counter-increment: member;
+      font-family: var(--serif);
+      font-size: .76rem;
+    }
+    .documents { display: grid; gap: 14px; margin-top: 24px; }
+    details {
+      overflow: hidden;
+      border: 1px solid #e5e3d8;
+      border-radius: 9px;
+      background: #fff;
+      box-shadow: 0 3px 12px #203c350c;
+    }
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 17px 19px;
+      color: var(--green-dark);
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+      transition: background .2s;
+    }
+    summary:hover { background: #f6f7ed; }
+    summary:focus-visible, a:focus-visible { outline: 3px solid #e5ad39; outline-offset: 3px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      flex: 0 0 28px;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff0c9;
+      color: #765820;
+      content: "+";
+      font-size: 1.15rem;
+    }
+    details[open] summary::after { content: "−"; }
+    .document-info { padding: 0 19px 18px; color: var(--muted); font-size: .9rem; }
+    .document-info p { margin-bottom: 12px; }
+    .document-info a { font-weight: 700; }
+    .document-frame {
+      display: block;
+      width: 100%;
+      height: 620px;
+      border: 0;
+      border-top: 1px solid var(--line);
+      background: #f1f0ec;
+    }
+    .closing {
+      padding: 35px 24px;
+      border-top: 1px dashed #d9dece;
+      background:
+        radial-gradient(circle at 1px 1px, #d6dfd0 1px, transparent 1.5px) 0 0 / 18px 18px,
+        #f3f5e9;
+      color: var(--muted);
+      text-align: center;
+      font-size: .84rem;
+    }
+    .closing strong { display: block; margin-bottom: 6px; color: var(--green-dark); font-family: var(--serif); font-size: 1.15rem; }
+    @media (max-width: 560px) {
+      .page { width: 100%; margin: 0 auto; border-right: 0; border-left-width: 6px; border-radius: 0; }
+      .cover { min-height: 590px; }
+      .cover::after { top: 32px; right: 28px; width: 88px; padding: 12px; font-size: .62rem; }
+      .cover::before { inset: 12px; }
+      .cover-meta { gap: 7px; }
+      .cover-meta span { font-size: .77rem; }
+      .contents, .members { grid-template-columns: 1fr; }
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .work { grid-template-columns: 38px 1fr; gap: 12px; }
+      .document-frame { height: 480px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+    @media print {
+      @page { size: portrait; margin: 12mm; }
+      body { background: white; }
+      .page { width: 100%; margin: 0; box-shadow: none; }
+      .cover { min-height: 250mm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .topbar { position: static; }
+      .section, .reflection, .research-card { break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      details:not([open]) .document-info { display: block; }
+      .document-frame { height: 140mm; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="cover" id="simula">
+      <div class="cover-copy">
+        <p class="eyebrow">Portfolio sa Filipino</p>
+        <h1>Mga Salita,<br>Aral, at Pangarap</h1>
+        <p class="cover-subtitle">Filipino sa Piling Larang: Pagsulat ng Akademikong Papel</p>
+        <div class="cover-meta">
+          <span>12-STEM A</span>
+          <span>Mga piling sulatin at pananaliksik</span>
+          <span>Isang paglalakbay sa pagkatuto</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="topbar" aria-label="Pangunahing nabigasyon">
+      <a href="#simula">E-Portfolio</a>
+      <a href="#nilalaman">Talaan ng Nilalaman ↓</a>
+    </nav>
+
+    <section class="section" id="nilalaman">
+      <p class="section-label">01 · Paunang Salita</p>
+      <h2>Pagkatuto sa bawat pahina</h2>
+      <p class="intro">Ang portfolio na ito ay kalipunan ng mga sulatin, pananaliksik, at pagninilay na nagpapakita ng aming pag-unlad sa paggamit ng wikang Filipino. Bawat akda ay pagkakataong magsuri, magpahayag, at matuto mula sa mga karanasan at ideyang mahalaga sa aming komunidad.</p>
+      <div class="contents" aria-label="Talaan ng nilalaman">
+        <a href="#mga-akda"><b>02</b> Mga piling akda</a>
+        <a href="#pananaliksik"><b>03</b> Pananaliksik</a>
+        <a href="#pagninilay"><b>04</b> Personal na pagninilay</a>
+        <a href="#pangkat"><b>05</b> Pahayag at pangkat</a>
+        <a href="#peer-evaluation"><b>06</b> Peer evaluation</a>
+        <a href="#ebidensya"><b>07</b> Mga orihinal na dokumento</a>
+      </div>
+    </section>
+
+    <section class="section" id="mga-akda">
+      <p class="section-label">02 · Mga Sulatin</p>
+      <h2>Mga piling akda</h2>
+      <div class="work-list">
+        <article class="work">
+          <span class="work-number">01</span>
+          <div>
+            <h3>“Ang Bigat ng Bawat Butil”</h3>
+            <p>Talumpati tungkol sa pagtaas ng presyo ng pagkain, epekto ng implasyon sa mga mamamayan, kalagayan ng mga magsasaka, at pananagutan ng mga namumuno.</p>
+          </div>
+        </article>
+        <article class="work">
+          <span class="work-number">02</span>
+          <div>
+            <h3>Mga Munting Tinig</h3>
+            <p>Sinematikong sinopsis na nagpapakilala sa kuwento at pangunahing diwa ng pelikula.</p>
+          </div>
+        </article>
+        <article class="work">
+          <span class="work-number">03</span>
+          <div>
+            <h3>“Tinta at Pangarap”</h3>
+            <p>Paglalarawan sa buhay at mga mithiin ni Althea M. Lagazon.</p>
+          </div>
+        </article>
+        <article class="work">
+          <span class="work-number">04</span>
+          <div>
+            <h3>Talambuhay ni Dr. Fe del Mundo</h3>
+            <p>Pagkilala sa ambag ng natatanging doktor sa pangangalaga sa kalusugan ng mga bata sa Pilipinas.</p>
+          </div>
+        </article>
+        <article class="work">
+          <span class="work-number">05</span>
+          <div>
+            <h3>Tung-ab Lagoon</h3>
+            <p>Personal na sanaysay tungkol sa lawa sa Floridablanca, Pampanga at sa mga karanasang iniugnay rito ng may-akda.</p>
+          </div>
+        </article>
+      </div>
+      <p class="note">Nasa ibaba mismo ng portfolio ang buong teksto ng mga akda. Maaari ring buksan ang orihinal na PDF sa hulihan upang makita ang mga pahinang pinagmulan.</p>
+      <div class="full-text" aria-label="Buong teksto ng mga akda">
+        <details>
+          <summary>Buong talumpati: “Ang Bigat ng Bawat Butil”</summary>
+          <div class="full-text-body">
+            <p>Ang bigas ay maaaring sukatin sa kilo, ang pera ay maaaring bilangin sa piso, at ang presyo ay maaaring ilagay sa mga karatula sa palengke. Ngunit paano natin susukatin ang pag-aalala ng isang magulang na hindi alam kung sapat pa ba ang kaniyang pera para sa hapunan?</p>
+            <p>Subukan ninyong ipikit ang inyong mga mata at maglakbay sa hapag-kainan ng isang karaniwang pamilyang Pilipino. Dati, ang limang daang piso ay nakabibili ng kumpletong ulam, gulay, at ilang kilong bigas. Ngayon, mabilis na itong nauubos sa palengke nang hindi man lamang napupuno ang basket. Ang bigas na pangunahing pagkaing nagbibigay-lakas sa atin ay unti-unti nang nagiging luho.</p>
+            <p>Ang pangunahing mensaheng nais kong iparating ay ito: ang sapat at abot-kayang pagkain ay hindi lamang tulong mula sa gobyerno, kundi isang batayang karapatang pantao ng bawat Pilipino.</p>
+            <p>Mga natatanging panauhin, mga kagalang-galang na guro, at mga kamag-aral, magandang araw po sa inyong lahat!</p>
+            <p>Sa tuwing nagpupunta tayo sa pamilihan, namimili ng mga pangangailangan, o nagpapakarga ng gasolina, hindi ba’t kailangan na nating pag-isipang mabuti kung saan gagastusin ang ating pera? Ito ang problemang unti-unting nararamdaman ng bawat isa sa atin.</p>
+            <p>Ayon sa Philippine Statistics Authority o PSA, umabot sa 7.2% ang inflation sa Pilipinas noong Setyembre 2026, mula sa 6.1% noong Agosto. Sa Central Luzon, tumaas din nang 17.6% ang presyo ng mga produktong butil at mga kaugnay nitong pagkain kumpara sa kaparehong buwan noong nakaraang taon.</p>
+            <p>Ngunit bakit nga ba patuloy na tumataas ang presyo ng pagkain, at sino ang higit na naaapektuhan nito?</p>
+            <p>Una, hindi sapat na may pagkain sa mga pamilihan kung wala namang kakayahang bilhin ang mga ito.</p>
+            <p>Ayon sa Family Income and Expenditure Survey 2025 ng PSA, 33.3% ng kabuuang gastusin ng mga pamilya sa Pilipinas ay napupunta sa pagkain at mga inuming hindi nakalalasing. Ito ang pinakamalaking bahagi ng kanilang gastusin. Ipinapakita nito kung gaano kahalaga ang presyo ng pagkain sa pang-araw-araw na buhay.</p>
+            <p>Ano ang saysay ng punong-punong palengke kung ang hapag-kainan ng karaniwang Pilipino ay nananatiling kapos?</p>
+            <p>Higit na naaapektuhan nito ang mga pamilyang mababa ang kita at mga manggagawang umaasa sa minimum wage. Ayon sa National Wages and Productivity Commission o NWPC, ang minimum wage sa ilang lalawigan sa Central Luzon ay ₱600 kada araw para sa non-agricultural sector, ₱570 para sa agricultural sector, at ₱590 para sa retail at service establishments.</p>
+            <p>Kahit may mga naipatupad nang dagdag-sahod, hindi nangangahulugang sapat na ito upang matugunan ang patuloy na pagtaas ng presyo ng mga bilihin. Kailangang pagkasyahin ng mga pamilyang ito ang kanilang kita para sa pagkain, edukasyon, pamasahe, at iba pang pangangailangan.</p>
+            <p>Ikalawa, hindi dapat gawing normal ang paghihirap ng mamamayan dahil sa patuloy na pagtaas ng presyo ng pagkain.</p>
+            <p>Batay sa ulat ng PSA, umabot sa 6.8% ang inflation sa pagkain noong Setyembre 2026. Mas kapansin-pansin ang pagtaas sa presyo ng bigas, na nagtala ng 20.3% rice inflation sa parehong buwan.</p>
+            <p>Dagdag pa rito, ang karaniwang presyo ng regular milled rice ay nasa ₱49.79 kada kilo noong unang limang araw ng Oktubre 2026, kumpara sa ₱40.20 sa kaparehong panahon noong 2025.</p>
+            <p>Hindi lamang ito mga numerong nakasulat sa isang ulat. Para sa isang pamilyang araw-araw bumibili ng bigas, nangangahulugan ito ng mas malaking bahagi ng kanilang badyet na kailangang ilaan sa pagkain.</p>
+            <p>Ngunit hindi lamang mga mamimili ang nahihirapan sa sitwasyong ito. Huwag din nating kalimutan ang mga magsasakang nagsisikap upang magkaroon tayo ng bigas sa ating hapag.</p>
+            <p>Ayon sa PSA, ang karaniwang gastos sa produksyon ng palay noong 2025 ay ₱13.26 bawat kilo. Ipinapakita nito na may malaking gastusin din sa likod ng bawat kilo ng palay na inaani.</p>
+            <p>Kaya nararapat lamang na mabigyan ang mga magsasaka ng sapat na suporta, makinarya, irigasyon, at abot-kayang kagamitan. Hindi natin maaasahang magiging matatag ang suplay ng pagkain kung hindi rin natin pinangangalagaan ang mga taong nagtatanim nito.</p>
+            <p>Ikatlo, kailangang suriin ang mga sistemang nagpapalala sa krisis na ito.</p>
+            <p>Kasabay ng pagtaas ng presyo ng pagkain ay ang pagmahal ng langis at gasolina, na nakaaapekto sa gastos sa transportasyon ng mga produkto. Nakadaragdag din dito ang mataas na presyo ng mga pataba at kagamitan sa pagsasaka, mga kalamidad tulad ng El Niño, at kakulangan sa suplay.</p>
+            <p>Kapag naaapektuhan ang produksyon at distribusyon ng pagkain, hindi maiiwasang maramdaman ito ng mga mamimiling Pilipino sa pagtaas ng presyo ng mga bilihin.</p>
+            <p>Ngunit higit na nakagagalit kung ang perang dapat sana ay ginagamit upang tulungan ang mga magsasaka at mamamayan ay napupunta lamang sa bulsa ng mga tiwaling opisyal.</p>
+            <p>Ang mga pondong nakalaan para sa irigasyon, pataba, at makinarya ay dapat mapunta sa mga programang magpapalakas sa ating agrikultura. Kung may korapsyon sa mga programang ito, hindi lamang pera ng bayan ang nawawala. Nawawala rin ang pagkakataon ng mga magsasaka na mapabuti ang kanilang produksyon, at ang pagkakataon ng mga mamamayan na magkaroon ng sapat at abot-kayang pagkain.</p>
+            <p>Isipin na lamang natin ang mga pamilyang tapat na kumakayod upang maitawid ang bawat araw nang hindi nagugutom, habang may mga tiwaling opisyal na patuloy na nagpapayaman sa kapinsalaan ng bayan.</p>
+            <p>Hindi ba’t panahon na upang managot ang mga taong nagpapahirap sa ating mamamayan?</p>
+            <p>Upang matugunan ang problemang ito, kailangang linisin ang sistema. Panahon nang kumilos, hindi lamang mangako.</p>
+            <p>Dapat managot ang mga kinauukulan sa pagpapatupad ng mga programang tunay na magpapababa sa pasanin ng mamamayan. Kailangang tiyaking ang pondo at direktang tulong ay mapupunta sa mga lokal na magsasaka upang matiyak ang makatarungang presyo at sapat na suporta, nang walang pumapagitang korapsyon.</p>
+            <p>Dapat ding papanagutin ang mga tiwaling opisyal, smuggler, at hoarder na nagpapalala sa krisis sa pagkain. Ang pinakamabisang solusyon ay ang pagpapatibay sa sarili nating agrikultura, sapagkat walang programang magtatagumpay kung ang pondo ay kinukurakot lamang.</p>
+            <p>Bilang mga mamamayan, huwag tayong manatiling tahimik at manhid. Maging mapanuri, magsalita, at manawagan. Sapagkat ang pagbabago ay hindi mangyayari kung patuloy nating ituturing na normal ang isang sitwasyong hindi naman makatarungan.</p>
+            <p>Panahon na rin upang baguhin ang nakasanayan sa politika. Huwag nating gawing paligsahan ng mga kulay at pangalan ang pagpili ng mga taong mamumuno sa atin. Hindi kailangang ipagtanggol ang bawat pagkakamali ng isang pinuno dahil lamang siya ang ating sinusuportahan.</p>
+            <p>Sa halip, maging mapanuri tayo, manindigan sa katotohanan, at patuloy na maningil ng pananagutan. Hindi masamang magkaroon ng magkakaibang paninindigan ang mga pinuno, dahil natural na bahagi ito ng isang demokratikong lipunan. Ang mahalaga ay hindi natin hinahayaang manaig ang pansariling interes sa kapakanan ng nakararami.</p>
+            <p>Mga kababayan, ang kahirapan at mahal na bilihin ay hindi natin dapat ituring na tadhana. Ang mga ito ay mga problemang kailangang harapin at solusyunan sa pamamagitan ng makatarungan at responsableng pamamahala.</p>
+            <p>Sa huli, maaaring magbago ang mga alyansa, magpalit-palit ang mga administrasyon, at maglaho ang mga pangalan sa luklukan ng kapangyarihan. Ngunit mananatili ang mga manggagawang bumabangon bago sumikat ang araw, mga magsasakang nagbubungkal ng lupa, mga mangingisdang nakikipagsapalaran sa karagatan, at mga magulang na patuloy na nagsisikap para sa kanilang mga anak.</p>
+            <p>Huwag nating hayaang ang katatagan ng Pilipino ay maging dahilan upang masanay ang pamahalaan sa kaniyang paghihirap.</p>
+            <p>Ang tunay na lakas ng isang bansa ay hindi nasusukat sa dami ng makapangyarihang taong namumuno rito, kundi sa dignidad at kapakanan ng mga taong bumubuo rito.</p>
+            <p>Kaya hinihikayat ko ang bawat isa na maging boses ng pagbabago at ipaglaban ang karapatan ng bawat Pilipino sa sapat, ligtas, at abot-kayang pagkain.</p>
+            <p>Maraming salamat po.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Buong sinopsis: “Mga Munting Tinig”</summary>
+          <div class="full-text-body">
+            <p>Bitbit ang pusong puno ng pangarap at pag-asa, pinili ng bagong gurong si Melinda Santiago na magturo sa liblib at salat na baryo ng Malawig, at tinalikuran ang pangako ng mas maginhawang buhay sa ibang bansa. Sa kanyang pagdating, bumungad agad sa kanya ang mapait na realidad ng kahirapan: mga sirang silid-aralan, kakulangan sa mga aklat, bulok na sistema, at mga batang mas pinipiling magbanat ng buto sa bukid kaysa pumasok sa eskwela, na utos din ng kanilang mga magulang.</p>
+            <p>Naging instrumento siya upang mapukaw ang kanilang mga pag-asa dahil ginamit ni Melinda ang mahika at kapangyarihan ng musika. Binuo niya ang isang koro at masigasig na hinikayat ang mga mag-aaral, lalo na ang magkapatid na Popoy at Obet, na sumali sa isang panrehiyong patimpalak. Unti-unting nagliwanag ang kanilang mundo at natuto silang mangarap nang matayog. Ngunit sinubok ang kanilang tatag nang masawi si Popoy sa gitna ng malagim na sagupaan ng militar at mga rebelde.</p>
+            <p>Matapos ang lahat, pinili nilang gawing lakas ang kanilang matinding pighati. Sa tulong ng komunidad na nagising sa kanilang malasakit, inialay nila ang bawat nota at kanta para sa yumaong kaibigan at nakamit ang matamis na tagumpay. Pinatunayan ng mga munting tinig na ang edukasyon at paniniwala sa kakayahan ng bawat bata ang magsisilbing liwanag sa gitna ng dilim.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Buong akda: “Tinta at Pangarap”</summary>
+          <div class="full-text-body">
+            <p>Sa bawat salitang isinusulat, may kuwentong naghihintay na maibahagi. Para kay Althea M. Lagazon na mas kilala bilang “Thea,” ang pagsusulat ay hindi lamang isang kasanayan, kundi isang hilig na patuloy na humuhubog sa kaniyang pagkatao bilang mag-aaral at mamamahayag. Kasalukuyan siyang nag-aaral sa Baitang 12 STEM-A ng La Verdad Christian College, kung saan nagsisilbi siyang Sports Editor ng publikasyon ng paaralan.</p>
+            <p>Nagsimula ang kaniyang paglalakbay sa campus journalism noong siya ay nag-aaral pa sa Lourdes Elementary School. Mula Baitang 1 hanggang Baitang 6, naging Feature Writer siya at lumahok hanggang Division Schools Press Conference (DSPC) at dalawang Regional Schools Press Conference (RSPC). Sa mga karanasang ito, unti-unting nahubog ang kaniyang kakayahan sa pagsulat at pagpapahayag ng mga kuwentong may kabuluhan.</p>
+            <p>Hindi natapos sa elementarya ang kaniyang paglalakbay sa pamamahayag. Mula Baitang 10 hanggang ngayon sa Baitang 12, pinili niyang tahakin ang larangan ng Sports Writing, kung saan patuloy niyang hinasa ang kaniyang kakayahan sa pagsasalaysay ng mga pangyayaring pampalakasan at pagbibigay-boses sa mga kuwento sa likod ng bawat kompetisyon. Sa kasalukuyan, dala niya ang mga karanasang ito sa kaniyang tungkulin bilang Sports Editor ng publication.</p>
+            <p>Para kay Althea, ang pamamahayag ay hindi lamang tungkol sa pagsusulat, kundi tungkol din sa pagbibigay-kaalaman, paglalahad ng katotohanan, at pagbibigay-halaga sa bawat kuwentong nararapat marinig. Sa pagpasok niya sa kolehiyo, pangarap niyang tahakin ang larangan ng arkitektura habang patuloy pa ring pinagyayaman ang kaniyang hilig at pagmamahal sa pagsusulat. Sa bawat salitang kaniyang isinusulat, patuloy niyang isinasabuhay ang paniniwalang ang isang mamamahayag ay hindi lamang tagapagkuwento, kundi tagapaghatid din ng mga kuwentong may kabuluhan.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Buong talambuhay: “Propesyonal na Pagkakakilanlan ni Dr. Fe del Mundo”</summary>
+          <div class="full-text-body">
+            <p>Sa larangan ng medisina, namukod-tangi si Dr. Fe Villanueva del Mundo hindi lamang dahil sa kaniyang husay bilang manggagamot, kundi dahil sa malasakit na inialay niya sa kalusugan ng mga bata. Ipinanganak siya noong Nobyembre 27, 1911, sa Intramuros, Maynila. Nagtapos siya bilang valedictorian sa University of the Philippines College of Medicine noong 1933 at ipinagpatuloy ang kaniyang pag-aaral at pagsasanay sa Estados Unidos. Gayunman, pinili niyang bumalik sa sariling bayan upang gamitin ang kaniyang kaalaman sa paglilingkod, partikular sa mga batang nangangailangan ng tulong matapos ang Ikalawang Digmaang Pandaigdig. Noong 1957, itinatag niya ang Children’s Medical Center at nagdisenyo rin ng isang abot-kayang incubator na gawa sa kawayan upang makatulong sa pag-aalaga ng mga bagong silang na sanggol. Bilang pagkilala sa kaniyang mahahalagang ambag, natanggap niya ang Ramon Magsaysay Award noong 1977 at ipinangalan sa kaniya ang pagkilalang National Scientist noong 1980. Sa kabuuan, iniwan ni Dr. del Mundo ang isang pamana na nagpapaalala na ang kaalaman at kakayahan ay higit na nagiging mahalaga kapag inilalaan sa kapakanan at buhay ng iba.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Buong sanaysay: “Kung Saan Nagpapahinga ang Isipan: Ang Natatanging Ganda ng Tung-ab”</summary>
+          <div class="full-text-body">
+            <p>May mga lugar na hindi kailangang maging tanyag upang maging karapat-dapat puntahan. Minsan, sapat na ang taglay nitong likas na ganda upang pansamantalang makalimutan ang ingay at pagod ng pang-araw-araw na buhay. Isa sa mga lugar na nag-iwan ng magandang alaala sa akin ay ang Tung-ab Lagoon sa Camachile, Floridablanca, Pampanga. Sa unang tingin, maaaring isa lamang itong payak na pasyalan sa gitna ng kalikasan, ngunit para sa akin, naging lugar ito ng pahinga, kasiyahan, at makabuluhang karanasan kasama ang aking mga kaklase noong ika-11 baitang.</p>
+            <p>Hindi ko lubos na alam kung ano ang aasahan ko sa lugar, ngunit nang makarating kami roon, agad kong napansin ang malinaw at umaagos na tubig, ang mga luntiang kabundukang nakapaligid dito, at ang sariwang hanging tila nag-aanyayang huminto muna at namnamin ang kapaligiran. Malayo ito sa karaniwang tanawing nakikita sa mataong lugar. Sa halip na busina at ingay ng mga sasakyan, lagaslas ng tubig at mga tinig ng mga taong nagbabahagi ng parehong kasiyahan ang maririnig.</p>
+            <p>Hindi lamang ang tanawin ang nagbigay-kulay sa aming pagbisita. Naging bahagi rin ng aming karanasan ang paglalakad at pag-akyat sa paligid, gayundin ang paglangoy sa malamig na tubig. May lubid na nagsisilbing gabay sa mga lumalangoy, kaya naging mas maayos ang aming paggalaw sa tubig. Habang ang ilan ay abala sa paglangoy, ang iba naman ay nagkukuwentuhan, kumakain, at kumukuha ng mga larawan at bidyo bilang alaala. Sa bawat tawanan at biruan, unti-unting nabuo ang mga sandaling hindi kayang tumbasan ng simpleng pagbisita lamang sa isang lugar.</p>
+            <p>Higit pa sa pagiging isang pasyalan, mahalagang kilalanin ang Tung-ab bilang bahagi ng mas malawak na likas at pangkomunidad na yaman ng Floridablanca. Ang bayan ay may mahabang kasaysayan na nagsimula sa Hacienda de San Jose de Calampaui noong 1823 at nakilala bilang Pueblo de Floridablanca noong 1867. Matatagpuan naman ang Tung-ab sa Camachile, isang pamayanang bahagi ng Nabuclod. Kinikilala rin ang lugar na ito bilang tahanan ng maraming pamilyang Ayta. Ipinakikita ng mga ulat tungkol sa pamayanan ang kahalagahan ng mga likas na pinagkukunan ng tubig sa kanilang pang-araw-araw na pamumuhay. Dahil dito, mas nauunawaan ko na ang mga ilog, bukal, at kabundukang nagbibigay-ganda sa isang lugar ay hindi lamang tanawin para sa mga turista. Bahagi rin ang mga ito ng buhay at kabuhayan ng mga pamayanang nakapaligid dito.</p>
+            <p>Habang pinagmamasdan ko ang paligid, napagtanto kong ang ganitong mga lugar ay dapat pahalagahan at pangalagaan. Madaling humanga sa linis ng tubig at ganda ng mga puno, ngunit mas mahalagang isipin kung paano natin mapananatili ang mga ito. Ang pagtatapon ng basura kung saan-saan, pagsira sa mga halaman, at kawalan ng disiplina ng mga bisita ay maaaring unti-unting makasira sa kagandahang dahilan kung bakit dinadayo ang lugar. Bilang mga bumibisita, responsibilidad nating tiyaking hindi tayo nag-iiwan ng anumang makapipinsala sa kalikasan.</p>
+            <p>Sa kabuuan, ang pagpunta ko sa Tung-ab ay hindi lamang tungkol sa paglangoy, pag-akyat, o pagkakaroon ng magagandang larawan. Mas naging makabuluhan ito dahil sa mga taong kasama ko at sa mga alaalang nabuo namin sa simpleng araw na iyon. Natutuhan kong hindi kailangang maging marangya o magastos ang isang paglalakbay upang maging espesyal. Minsan, sapat na ang payapang kapaligiran, mga kaibigang kasama sa tawanan, at pagkakataong makalayo sandali sa nakasanayang gawain.</p>
+            <p>Sa huli, ang Tung-ab ay hindi lamang isang lugar na aking napuntahan, kundi isang karanasang mananatili sa aking alaala. Iniwan nito sa akin ang paalala na may mga pagkakataong kailangan nating huminto, tumingin sa paligid, at pahalagahan ang mga simpleng bagay na madalas nating hindi napapansin. Sapagkat sa gitna ng ingay at bilis ng mundo, may mga lugar na nagpapaalala sa atin na ang tunay na pahinga ay hindi lamang matatagpuan sa isang destinasyon, kundi sa mga sandaling nagbibigay sa atin ng kapayapaan.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="pananaliksik">
+      <p class="section-label">03 · Akademikong Pananaliksik</p>
+      <h2>Pag-aaral at pagtuklas</h2>
+      <div class="research-card">
+        <h3>Epekto ng workbook sa talasalitaan at pag-unawa sa binasa</h3>
+        <p>Sinusuri ng pananaliksik ang paggamit ng isang workbook at ang kaugnayan nito sa pagpapaunlad ng talasalitaan at pag-unawa sa binasa ng mga mag-aaral. Kalakip sa orihinal na papel ang abstrak, paglalahad ng pag-aaral, at mga kaugnay na detalye.</p>
+        <ul class="tags" aria-label="Mga paksa">
+          <li>Talasalitaan</li>
+          <li>Pag-unawa sa binasa</li>
+          <li>Workbook</li>
+          <li>Pagkatuto</li>
+        </ul>
+      </div>
+      <div class="full-text" aria-label="Buong detalye ng pananaliksik">
+        <details>
+          <summary>Basahin ang buong abstrak at detalye ng pananaliksik</summary>
+          <div class="full-text-body">
+            <h4>Pamagat</h4>
+            <p><strong>“Sanayang-Aklat: Epekto sa Pagpapalawak ng Talasalitaan at Pagpapaunlad ng Kasanayan sa Pag-Unawa sa Pagbasa ng mga Mag-Aaral”</strong></p>
+            <p>May-akda: Arlene G. Padrique at Fausto C. Romero Jr., PhD, Naga College Foundation Inc. Inilathala sa Volume 2, Issue 6 (2026), pahina 1494–1508, noong Hunyo 10, 2026. DOI: 10.5281/zenodo.20621099.</p>
+            <h4>Abstrak</h4>
+            <p>Ang pagbasa ay marapat nating kilalanin bilang isang paglalakbay tungo sa pag-unawa sa mga kaisipang nakapaloob sa bawat pangungusap. Subalit paano makapagtataguyod ng makabuluhang pagkatuto kung ang mga salitang binabasa ay hindi lubos na nauunawaan? Nagsisilbing panimulang suliranin ito ng pag-aaral na naglalayong siyasatin ang bisa ng sanayang-aklat sa pagpapalawak ng talasalitaan at pagpapaunlad ng kasanayan sa pag-unawa sa pagbasa ng mga mag-aaral sa Baitang 9 ng Naga City Science High School. Gamit ang deskriptibo-komparatibong disenyo, isinagawa ang pananaliksik sa 109 mag-aaral mula sa tatlong seksiyon sa pamamagitan ng purposive sampling. Binuo ang kagamitang pampagkatuto sa ilalim ng ADDIE Model, na nagsilbing gabay sa pagbuo ng mga araling nakabatay sa kurikulum at iniangkop sa pangangailangan ng mga mag-aaral. Inihambing ang kanilang pagganap bago at matapos ang implementasyon sa pamamagitan ng pre-test at post-test. Mula sa panimulang mean na 12.78, na may antas na Umuunlad (Developing), umakyat ang pangkalahatang marka sa 17.38, na may antas na Masinop (Proficient). Ipinakita rin ng paired t-test ang makabuluhang pagkakaiba sa kanilang pagganap (t = 15.34, p = 0.000), habang nagtala ang Cohen's d ng 1.25, na nagpapahiwatig ng malaking epekto ng interbensiyon. Ipinahihiwatig ng mga natuklasang ito na ang paglinang sa kakayahang bumasa ay hindi nagtatapos sa pagkilala sa mga salita; higit itong nagiging makahulugan kapag nauunawaan ang mga ito. Dahil dito, inirerekomenda ang paggamit ng sanayang-aklat bilang suplementaryong kagamitan sa pagtuturo ng Filipino upang higit na malinang ang talasalitaan at pag-unawa sa pagbasa ng mga mag-aaral.</p>
+            <p><strong>Mga susing-salita:</strong> Sanayang-Aklat, Talasalitaan, Pag-unawa sa Pagbasa, ADDIE Model, Kasanayan sa Pagbasa, Interbensiyong Kagamitang Pampagtuturo.</p>
+            <h4>Panimula at konteksto</h4>
+            <p>Maraming mag-aaral ang nakababasa ngunit hindi lubos na nakauunawa; nabibigkas nila ang mga salita ngunit nahihirapang ipaliwanag ang ideya o iugnay ang binasa sa sariling karanasan. Pangunahing hadlang ang kakulangan sa talasalitaan: kapag limitado ang bokabularyo, bumabagal ang pagproseso ng impormasyon at napipigilan ang mas malalim na pag-unawa.</p>
+            <p>Nakasandig ang pag-aaral sa SDG 4 ng UNESCO tungkol sa de-kalidad at pantay na edukasyon at pagtugon sa “learning poverty”; sinusuportahan ito ng MATATAG Kurikulum (2023) ng DepEd, DepEd Regional Memorandum No. 000786, s. 2023 (Project 6B: Bawat Batang Bicolano Bihasang Bumasa at Bumilang), at Division Memorandum No. 234, s. 2021 ng SDO Naga City (Brigada Pagbasa). Kahit sa mga paaralang may mataas na pamantayan tulad ng Naga City Science High School, may mga mag-aaral na mabilis bumasa ngunit nahihirapang magsuri ng malalalim na kaisipan dahil sa limitadong pormal na talasalitaang Filipino bunsod ng impluwensiya ng modernong wika sa social media.</p>
+            <h4>Kaugnay na literatura at teoretikal na balangkas</h4>
+            <ul>
+              <li><strong>Schema Theory nina Anderson at Pearson (1984):</strong> nakadepende ang pag-unawa sa bagong impormasyon sa nakaimbak na kaalaman o schema ng mambabasa; interaktibong proseso ang pagbasa. Dinisenyo ang mga gawaing bokabularyo upang pukawin ang schema ng mga mag-aaral sa Baitang 9.</li>
+              <li><strong>Chen at Liu (2024):</strong> nagbibigay ng matibay na balangkas ang sapat na schema upang mas madaling maunawaan ang malalalim na mensahe sa mga tekstong Filipino.</li>
+              <li><strong>Konstruktibistang pananaw:</strong> sa halip na ibigay nang direkta ang kahulugan, hinihikayat ng sanayang-aklat ang aktibong pagbuo nito sa konteksto. Ayon kay Nurhasnah (2024), nagbubunga ito ng mas personal at matagal na pagkatuto.</li>
+              <li><strong>Theory of Performance ni Elger (2007):</strong> pag-angat ng pagganap sa tulong ng mga suportang kagamitan.</li>
+              <li>Tinalakay rin ang Innate Theory ni Chomsky at mga pag-aaral nina Mejorado (2025), Sabayton et al. (2023), at Dela Mines (2025).</li>
+            </ul>
+            <h4>Metodolohiya</h4>
+            <ul>
+              <li><strong>Disenyo:</strong> deskriptibo-komparatibong metodo upang ilarawan ang antas ng kasanayan batay sa learning competencies ng kurikulum at antas ng pagtanggap sa sanayang-aklat.</li>
+              <li><strong>Kagamitan:</strong> sanayang-aklat na binuo sa pamamagitan ng ADDIE Model (Analysis, Design, Development, Implementation, Evaluation), batay sa K-12 Curriculum Guide sa Filipino.</li>
+              <li><strong>Kalahok:</strong> 109 mag-aaral mula sa tatlong seksiyon ng Baitang 9 ng Naga City Science High School, pinili sa pamamagitan ng purposive sampling.</li>
+              <li><strong>Instrumento at proseso:</strong> teacher-made test na binalidahan ng mga eksperto sa layunin, nilalaman, at disenyo; pahintulot ng paaralan, pagbuo at pagpapatunay ng kagamitan, pre-test, interbensiyon, at post-test.</li>
+              <li><strong>Etika:</strong> informed consent, confidentiality at anonymity ng mga iskor sa pamamagitan ng coding system, at pagsunod sa Data Privacy Act of 2012. Kinilala rin ang responsableng paggamit ng AI tools sa pag-aayos ng daloy ng ideya at paghahanap ng literatura.</li>
+              <li><strong>Pagsusuri ng datos:</strong> Mean at Standard Deviation, Proficiency Level Matrix, Frequency at Percentage, paired t-test, at Cohen's d para sa effect size.</li>
+            </ul>
+            <h4>Mga resulta</h4>
+            <p>Distribusyon ng respondente (N = 109): Seksiyon A, 38 (34.86%); Seksiyon B, 35 (32.11%); Seksiyon C, 36 (33.02%).</p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Pagsukat</th><th>Talasalitaan</th><th>Pag-unawa sa Binasa</th><th>Kabuuan</th></tr></thead>
+                <tbody>
+                  <tr><th>Pre-test mean</th><td>13.45</td><td>12.10</td><td>12.78</td></tr>
+                  <tr><th>Pre-test SD</th><td>2.15</td><td>2.50</td><td>2.33</td></tr>
+                  <tr><th>Pre-test antas</th><td>Mababa</td><td>Napakababa</td><td>Umuunlad</td></tr>
+                  <tr><th>Post-test mean</th><td>17.85</td><td>16.90</td><td>17.38</td></tr>
+                  <tr><th>Post-test SD</th><td>1.10</td><td>1.25</td><td>1.18</td></tr>
+                  <tr><th>Post-test antas</th><td>Napakataas</td><td>Mataas</td><td>Masinop (Proficient)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Sa pre-test, 42.58% ang kabuuang proficiency level. Sa post-test, umabot sa 89.25% ang talasalitaan, 84.50% ang pag-unawa sa binasa, at 86.88% ang kabuuan. Ang mean difference sa paired t-test ay 4.60 (t = 15.34, p = 0.000), mas mababa sa 0.05 alpha level; kaya makabuluhan ang pagkakaiba bago at pagkatapos ng interbensiyon. Ang Cohen's d na 1.25 ay nagpapakita ng malaking epekto.</p>
+            <h4>Disenyo ng sanayang-aklat</h4>
+            <p>May malinaw, lohikal, at sistematikong disenyo ito na may pabalat; Layunin ng Pagkatuto na nakabatay sa K-12 Curriculum Guide; lokal at kontekstwalisadong Nilalaman ng Pagkatuto; Gawain sa Pagkatuto na mula madali patungo sa mas mapanghamon; at Pagtataya sa Pagkatuto sa dulo ng bawat aralin.</p>
+            <h4>Konklusyon at rekomendasyon</h4>
+            <p>Nagdulot ang sanayang-aklat ng malaki at makabuluhang pag-unlad sa kakayahan sa pagbasa: mula “Umuunlad” (Developing) sa pre-test tungo sa “Masinop” (Proficient) sa post-test. Ipinakita ng sistematiko at nakabalangkas na aralin na natutugunan nito ang pangangailangang mapalawak ang talasalitaan at mapalalim ang komprehensiyon. Napatunayang de-kalidad at mabisang interbensiyonal na kagamitan ang disenyong ADDIE; mahalaga rin ang lokal at kontekstwalisadong materyal sa pagpapataas ng literasiya sa Filipino.</p>
+            <p>Inirerekomenda ang malawakang paggamit ng sanayang-aklat bilang suplementaryong kagamitan sa Baitang 9; pag-uugnay ng bagong bokabularyo sa aktuwal na pagsulat at pakikipagtalastasan; suporta ng pamunuan sa pagbuo at pagpaparami ng lokalisadong materyales; at pagpapahaba ng implementasyon at pagsubok sa iba pang antas sa mga susunod na pananaliksik.</p>
+            <h4>Sanggunian at paalala mula sa orihinal</h4>
+            <p>Binabanggit sa papel ang Anderson at Pearson (1984), Chen at Liu (2024), Nurhasnah (2024), Krashen (1989), at DepEd (2023), kasama ang mga reperensiyang tinukoy sa mga talababa 1–33. May paalala sa orihinal na dokumento na hindi nagtutugma ang Taóng Panuruan 2024–2025 sa abstrak at 2025–2026 sa tala ng Talahanayan 1.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section reflection" id="pagninilay">
+      <p class="section-label">04 · Pagninilay</p>
+      <h2>Ang Aking Paglago Bilang Manunulat at Mamamayan</h2>
+      <p>Sa paggawa ng mga gawaing ito, mas nakilala ko ang sarili ko bilang isang manunulat. Napagtanto kong hindi sapat ang pagkakaroon ng magagandang ideya kung hindi ko kayang ipahayag ang mga ito nang maayos. May mga pagkakataong nahirapan akong maghanap ng tamang mga salita o ayusin ang aking mga ideya, ngunit sa bawat gawain ay mas natutuhan kong maging maingat at mapanuri. Sinikap kong panindigan ang aking mga isinulat, gumamit ng tamang impormasyon, at maging tapat sa aking sariling pananaw. Nais ko ring maisabuhay ang mga aral ni Kristo sa pamamagitan ng pagiging makatarungan, maunawain, at magalang sa iba. Higit sa lahat, gusto kong gamitin ang pagsusulat hindi lamang para sa mga gawaing pampaaralan kundi bilang paraan upang maibahagi ang aking mga iniisip at makapagbigay ng bagong pananaw sa ibang tao.</p>
+      <p>Matapos ang gawaing ito, nais kong maging isang manunulat na hindi natatakot magpahayag ng sariling saloobin, ngunit marunong ding makinig at umunawa sa iba. Bilang mamamayan, nais kong maging responsable sa mga salitang ginagamit ko at sa mga impormasyong ibinabahagi ko. Alam kong marami pa akong kailangang matutuhan, ngunit nais kong patuloy na pagbutihin ang aking kakayahan at gamitin ito sa paraang may kabuluhan sa iba.</p>
+      <p class="reflection-end">“Gamitin ang pagsusulat upang magbahagi, umunawa, at magbigay-kabuluhan.”</p>
+    </section>
+
+    <section class="section" id="pangkat">
+      <p class="section-label">05 · Pahayag ng Pangkat</p>
+      <h2>Dahon ng Pagpapatibay</h2>
+      <p>Ang portfolio ay pinagtibay ng pangkat ng 12-STEM A. Nasa orihinal na nilagdaang dokumento ang buong pahayag, mga lagda, at iba pang impormasyong kaugnay ng pagpapatibay.</p>
+      <h3>Mga kasapi</h3>
+      <ol class="members">
+        <li>Kristof Andrei Lacap</li>
+        <li>Craig Florence Pabustan</li>
+        <li>EJ Bless Bungue</li>
+        <li>Marjorie Cassandra Gacayan</li>
+        <li>Althea Lagazon</li>
+        <li>Richelle Malano</li>
+        <li>Winn Thazhea Margate</li>
+        <li>Precious Rhian Sabid</li>
+        <li>Sophia Elijah Sumang</li>
+        <li>Praysie Ann Versoza</li>
+      </ol>
+    </section>
+
+    <section class="section" id="peer-evaluation">
+      <p class="section-label">06 · Pagsusuri ng Pangkat</p>
+      <h2>Peer Evaluation</h2>
+      <p>Maglagay ng puntos batay sa kontribusyon ng bawat miyembro sa pagsasagawa ng panukalang proyekto, mula sa pagpaplano hanggang sa implementasyon nito. Pinakamataas na iskor: 50 puntos bawat miyembro.</p>
+      <h3>Gabay sa pagmamarka</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Iskor</th><th>Paglalarawan</th></tr></thead>
+          <tbody>
+            <tr><th>10–9</th><td>Nagpapakita ng higit sa inaasahang kontribusyon at masidhing pagsisikap.</td></tr>
+            <tr><th>8–7</th><td>Naipakita ang pagsisikap at makapag-ambag nang tama sa pangkat.</td></tr>
+            <tr><th>6–4</th><td>May kontribusyon sa pangkat, ngunit kinakailangan pa ng higit na pagsisikap.</td></tr>
+            <tr><th>3–1</th><td>Hindi naglaan ng sapat na pagsisikap upang makipagtulungan sa pangkat.</td></tr>
+            <tr><th>0</th><td>Hindi kailanman nagpakita ng anumang pagsisikap upang makatulong sa pangkat.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Mga pamantayan at iskor</h3>
+      <p>Ang bawat miyembro ay binigyan ng iskor sa limang pamantayan: (1) preparasyon sa proyekto at pagkumpleto ng gawaing ibinigay, gaya ng pagsasaliksik, pagsulat, o survey; (2) pakikitungo sa kapwa miyembro, paggalang, at pakikipagtulungan; (3) kaangkupan ng pag-uugali, pagsuporta sa mga kasapi, at pagtulong sa paglutas ng suliranin; (4) pagiging consistent at aktibo sa proyekto; at (5) pagbabahagi ng impormasyon at makabuluhang suhestyon.</p>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Pangalan ng Miyembro</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>Kabuuan /50</th></tr></thead>
+          <tbody>
+            <tr><th>Lacap, Kristof Andrei</th><td>4</td><td>4</td><td>4</td><td>3</td><td>5</td><td>20</td></tr>
+            <tr><th>Pabustan, Craig Florence</th><td>6</td><td>5</td><td>5</td><td>5</td><td>4</td><td>25</td></tr>
+            <tr><th>Bungue, EJ Bless</th><td>8</td><td>8</td><td>8</td><td>7</td><td>6</td><td>37</td></tr>
+            <tr><th>Gacayan, Marjorie Cassandra</th><td>8</td><td>8</td><td>8</td><td>7</td><td>6</td><td>37</td></tr>
+            <tr><th>Lagazon, Althea</th><td>8</td><td>10</td><td>8</td><td>10</td><td>8</td><td>44</td></tr>
+            <tr><th>Malano, Richelle</th><td>8</td><td>10</td><td>8</td><td>8</td><td>7</td><td>41</td></tr>
+            <tr><th>Sabid, Precious Rhian</th><td>9</td><td>10</td><td>8</td><td>10</td><td>8</td><td>45</td></tr>
+            <tr><th>Sumang, Sophia Elijah</th><td>8</td><td>10</td><td>8</td><td>10</td><td>8</td><td>44</td></tr>
+            <tr><th>Versoza, Praysie Ann</th><td>7</td><td>8</td><td>6</td><td>7</td><td>6</td><td>34</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Konstruktibong feedback</h3>
+      <p>Sa orihinal na form, nakalaan ang puwang para sa maikli at makabuluhang feedback tungkol sa ambag ng bawat miyembro at maaari pa niyang pagbutihin. Blangko ang mga feedback field at pangalan ng evaluator sa dokumentong ibinigay.</p>
+    </section>
+
+    <section class="section" id="ebidensya">
+      <p class="section-label">07 · Kalakip</p>
+      <h2>Mga orihinal na dokumento</h2>
+      <p class="intro">Naka-embed dito ang buong mga PDF upang mapanatili sa portfolio ang mga orihinal na sulatin, pahayag, lagda, pamantayan, at talaan ng pagsusuri.</p>
+      <div class="documents">
+        <details>
+          <summary>Dahon ng Pagpapatibay</summary>
+          <div class="document-info">
+            <p>Orihinal na pahayag ng pagpapatibay, tala ng mga kasapi, at lagda.</p>
+            <a href="Dahon ng Pagpapatibay.pdf" download>I-download ang PDF</a>
+          </div>
+          <iframe class="document-frame" src="Dahon ng Pagpapatibay.pdf" title="Naka-embed na Dahon ng Pagpapatibay PDF"></iframe>
+        </details>
+        <details>
+          <summary>PFPL FINAL — Mga Akda at Pananaliksik</summary>
+          <div class="document-info">
+            <p>Buong koleksiyon ng mga sulatin, sinopsis, talambuhay, sanaysay, abstrak, at detalye ng pananaliksik.</p>
+            <a href="PFPL FINAL.pdf" download>I-download ang PDF</a>
+          </div>
+          <iframe class="document-frame" src="PFPL FINAL.pdf" title="Naka-embed na PFPL FINAL PDF"></iframe>
+        </details>
+        <details>
+          <summary>Peer Evaluation — 9 Named Members</summary>
+          <div class="document-info">
+            <p>Orihinal na pamantayan, mga marka, puwang para sa nakabubuting puna, at bahagi para sa tagasuri.</p>
+            <a href="peer_evaluation_9_named_members.pdf" download>I-download ang PDF</a>
+          </div>
+          <iframe class="document-frame" src="peer_evaluation_9_named_members.pdf" title="Naka-embed na peer evaluation PDF"></iframe>
+        </details>
+      </div>
+    </section>
+
+    <footer class="closing">
+      <strong>Maraming salamat sa pagbabasa.</strong>
+      Isang portfolio ng pagkatuto, pananagutan, at patuloy na paglago.
+    </footer>
+  </main>
+</body>
+</html>
