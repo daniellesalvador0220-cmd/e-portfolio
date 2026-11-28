@@ -154,8 +154,8 @@ h3{margin:0 0 8px;color:#24577f;font-size:1.25rem}
 .reading-progress{position:fixed;top:0;right:0;left:0;z-index:20;height:7px;background:#143f6b;box-shadow:0 2px 7px #0e2e4c70;pointer-events:none}
 .reading-progress span{display:block;width:var(--progress,0%);height:100%;background:linear-gradient(90deg,#f8d359,#f184ad,#74c1e6,#a9d8bd)}
 .reading-progress::after{position:absolute;top:-8px;left:var(--progress,0%);content:"✏️";font-size:1.1rem;transform:translateX(-50%) rotate(-35deg)}
-.reveal-ready .rv{opacity:0;transform:translateY(26px) rotate(-1deg);transition:opacity .6s,transform .6s}
-.reveal-ready .rv.in{opacity:1;transform:none}
+.reveal-ready .rv{opacity:0;translate:0 26px;transition:opacity .6s,translate .6s,transform .3s,box-shadow .3s}
+.reveal-ready .rv.in{opacity:1;translate:none}
 .ribbon{position:fixed;top:50%;right:0;z-index:30;display:flex;flex-direction:column;gap:6px;transform:translateY(-50%)}
 .ribbon a{display:block;padding:7px 10px 7px 12px;border-radius:8px 0 0 8px;background:var(--c,#f5d166);box-shadow:-2px 3px 0 #0003;color:#2c3f4c;font:800 .62rem/1 var(--mono);letter-spacing:.06em;text-decoration:none;transform:translateX(calc(100% - 22px));transition:transform .25s}
 .ribbon a:hover,.ribbon a.on{transform:translateX(0)}
@@ -182,8 +182,151 @@ h1{font-size:clamp(1.65rem,6.4vw,2.1rem)}
 .writing-photo img{height:210px}
 .document-frame{height:480px}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition-duration:.01ms!important}.reveal-ready .rv{opacity:1;transform:none}}
-@media print{@page{size:portrait;margin:12mm}body{background:#fff}.page{width:100%;margin:0}.section,.cover{box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}.ribbon,.to-top,.lb,.doodle,.reading-progress{display:none!important}.reveal-ready .rv{opacity:1;transform:none}.document-frame{height:140mm}a{color:inherit}}
+/* ===== MALIKHAING LAYOUT NG MGA LARAWAN ===== */
+/* 1. TALUMPATI: scrapbook collage (isang malaki, dalawang magkapatong sa gilid) */
+.g-collage{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 18px}
+.g-collage .writing-photo{display:flex;flex-direction:column}
+.g-collage .writing-photo:first-child{grid-row:span 2;transform:rotate(-1.6deg)}
+.g-collage .writing-photo:first-child img{flex:1 1 0;height:auto;min-height:370px}
+.g-collage .writing-photo:nth-child(2){transform:rotate(2deg)}
+.g-collage .writing-photo:nth-child(3){transform:rotate(-1.5deg)}
+.g-collage .writing-photo:not(:first-child) img{height:175px}
+
+/* 2. THEA: magkakapatong na polaroid sa corkboard */
+.g-polaroid{display:flex;align-items:flex-start;justify-content:center;gap:0;padding:38px 16px 34px;border:7px solid #a67c4e;border-radius:6px;background:radial-gradient(#8a623955 1.2px,transparent 1.8px) 0 0/11px 11px,#d9b98a;box-shadow:inset 0 3px 12px #0004}
+.g-polaroid .writing-photo{width:31.5%;padding:9px 9px 14px;box-shadow:0 10px 18px #3a24104d}
+.g-polaroid .writing-photo img{height:auto;aspect-ratio:4/5}
+.g-polaroid .writing-photo:nth-child(1){z-index:1;margin-right:1.5%;transform:rotate(-5deg)}
+.g-polaroid .writing-photo:nth-child(2){z-index:2;margin-top:26px;transform:rotate(2deg)}
+.g-polaroid .writing-photo:nth-child(3){z-index:1;margin-left:1.5%;transform:rotate(5deg)}
+
+/* 3. DR. FE: museo (naka-arkong larawan sa gintong kuwadro, dalawang tala sa tabi) */
+.g-museum{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:22px}
+.g-museum .writing-photo:first-child{grid-row:span 2;display:flex;flex-direction:column;padding:12px 12px 14px;border:4px double #b98f3e;border-radius:999px 999px 8px 8px;background:#fff8e6;transform:none}
+.g-museum .writing-photo:first-child img{flex:1 1 0;height:auto;min-height:360px;border-radius:999px 999px 4px 4px;object-position:top}
+.g-museum .writing-photo:not(:first-child){display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px;align-items:center;padding:8px;background:#fffdf3}
+.g-museum .writing-photo:not(:first-child) img{height:185px}
+.g-museum .writing-photo:not(:first-child) figcaption{margin:0;font-size:.9rem}
+.g-museum .writing-photo:nth-child(3) img{order:2}
+.g-museum .writing-photo:nth-child(2){transform:rotate(1.2deg)}
+.g-museum .writing-photo:nth-child(3){transform:rotate(-1.2deg)}
+
+/* 4. LAKBAY-SANAYSAY: panorama at dalawang postkard na may selyo */
+.g-postcard{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px;margin-top:32px}
+.g-postcard .writing-photo{padding:9px 9px 12px}
+.g-postcard .writing-photo:first-child{grid-column:1/-1;transform:rotate(-.5deg)}
+.g-postcard .writing-photo:first-child img{height:auto;aspect-ratio:21/10}
+.g-postcard .writing-photo:not(:first-child){border:6px solid transparent;border-image:repeating-linear-gradient(45deg,#e8816f 0 10px,#fff 10px 16px,#4d8fc4 16px 26px,#fff 26px 32px) 6;transform:rotate(-2deg)}
+.g-postcard .writing-photo:nth-child(3){margin-top:30px;transform:rotate(2deg)}
+.g-postcard .writing-photo:not(:first-child) img{height:auto;aspect-ratio:4/3}
+.g-postcard .writing-photo:not(:first-child)::after{position:absolute;top:-16px;right:-8px;display:grid;width:48px;height:56px;place-items:center;border:3px dotted #fff;background:#f4c951;box-shadow:0 3px 7px #0004;content:"🌿";font-size:1.5rem;transform:rotate(9deg)}
+.g-postcard .writing-photo:nth-child(3)::after{background:#8dc5e4;content:"⛰️"}
+
+.writing-photo-grid .writing-photo:hover,.writing-photo-grid .writing-photo:focus-visible{z-index:4;box-shadow:6px 10px 0 #ddd4c4,0 14px 22px #102f4b45;transform:rotate(0) scale(1.03)}
+.writing-photo:focus-visible,.frame:focus-visible,.approval-image:focus-visible{outline:3px solid #e5ad39;outline-offset:3px}
+
+/* STORYBOARD: malalaking eksena sa simula at wakas, magkakaiba ang gitna */
+.storyboard .scene:first-child,.storyboard .scene:last-child{grid-template-columns:minmax(0,1fr);gap:14px}
+.storyboard .scene:first-child .frame,.storyboard .scene:last-child .frame{aspect-ratio:21/9}
+.storyboard .scene:last-child{border:3px solid #e1b54b;background:#fff7d6}
+.storyboard .scene:last-child .scene-copy{text-align:center}
+.storyboard .scene:last-child .scene-copy p{text-align:center}
+.storyboard .scene:nth-child(2) .frame{transform:rotate(-2deg)}
+.storyboard .scene:nth-child(3) .frame{aspect-ratio:4/3;border-width:8px 8px 34px;border-color:#fff}
+.storyboard .scene:nth-child(3) .frame::before,.storyboard .scene:nth-child(3) .frame::after{display:none}
+.storyboard .scene:nth-child(4){border-color:#1d2a33;background:#eef0ef}
+.storyboard .scene:nth-child(4) .frame img{filter:grayscale(.75) contrast(1.05);transition:filter .4s}
+.storyboard .scene:nth-child(4) .frame:hover img{filter:none}
+
+@media (max-width:760px){
+.storyboard .scene:first-child .frame,.storyboard .scene:last-child .frame{aspect-ratio:16/9}
+}
+@media (max-width:560px){
+.g-collage{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
+.g-collage .writing-photo:first-child{grid-column:1/-1;grid-row:auto}
+.g-collage .writing-photo:first-child img{flex:none;height:230px;min-height:0}
+.g-collage .writing-photo:not(:first-child) img{height:140px}
+.g-polaroid{flex-direction:column;align-items:center;padding:28px 10px}
+.g-polaroid .writing-photo{width:80%}
+.g-polaroid .writing-photo:nth-child(n){margin:0}
+.g-polaroid .writing-photo:nth-child(n+2){margin-top:-8px}
+.g-polaroid .writing-photo:nth-child(1){transform:translateX(-7%) rotate(-5deg)}
+.g-polaroid .writing-photo:nth-child(2){transform:translateX(7%) rotate(4deg)}
+.g-polaroid .writing-photo:nth-child(3){transform:translateX(-4%) rotate(-3deg)}
+.g-museum{grid-template-columns:minmax(0,1fr)}
+.g-museum .writing-photo:first-child{grid-row:auto;width:82%;justify-self:center}
+.g-museum .writing-photo:first-child img{flex:none;height:320px;min-height:0}
+.g-museum .writing-photo:not(:first-child) img{height:140px}
+.g-postcard{grid-template-columns:minmax(0,1fr)}
+.g-postcard .writing-photo:first-child img{aspect-ratio:4/3}
+.g-postcard .writing-photo:not(:first-child){width:90%}
+.g-postcard .writing-photo:nth-child(2){justify-self:start}
+.g-postcard .writing-photo:nth-child(3){justify-self:end;margin-top:0}
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.page{overflow-x:clip}
+img{max-width:100%}
+@media (max-width:960px){.ribbon{display:none}}
+@media (max-width:560px){
+p{text-align:left}
+.cover-subtitle,.reflection-tab p{text-wrap:balance}
+.cover-subtitle{text-align:center}
+.reflection-tab p{text-align:left;text-wrap:pretty}
+.cover{min-height:0;padding:32px 18px 54px}
+.cover-copy{margin-top:146px}
+.eyebrow{letter-spacing:.08em}
+.cover-meta{margin-top:22px;gap:7px;font-size:.78rem}
+.doodle{font-size:1.25rem}
+.doodle:nth-of-type(1){left:5%!important;top:10%!important}
+.doodle:nth-of-type(2){left:86%!important;top:12%!important}
+.doodle:nth-of-type(3){left:6%!important;top:calc(100% - 40px)!important}
+.doodle:nth-of-type(4){left:86%!important;top:calc(100% - 40px)!important}
+.topbar{padding:8px 10px;gap:8px;font-size:.68rem;letter-spacing:.04em}
+.topbar a{display:flex;min-height:44px;align-items:center;padding:6px 8px}
+.topbar a:last-child{text-align:right}
+.section{padding:44px 16px 30px}
+h2{font-size:clamp(1.35rem,7vw,1.8rem);overflow-wrap:break-word}
+h3{font-size:1.1rem}
+.writing-quote{padding:20px 16px 20px 42px;font-size:1rem}
+.writing-quote::before{left:8px;font-size:3.6rem}
+.writing-photo figcaption{font-size:.78rem}
+.scene{padding:12px;gap:12px}
+.research-card{padding:20px 16px}
+.approval-card{padding:8px}
+.data-table{font-size:.8rem}
+.data-table th,.data-table td{padding:8px 6px}
+.data-table td{text-align:left}
+.data-table td:not(:first-child){text-align:center}
+.t-gabay th{width:52px;text-align:center}
+.t-gabay td:not(:first-child){text-align:left}
+.t-abstrak{table-layout:fixed;font-size:.72rem}
+.t-abstrak th,.t-abstrak td{padding:7px 3px;overflow-wrap:anywhere;hyphens:auto}
+.t-abstrak th:first-child{width:27%}
+.t-iskor{table-layout:fixed;font-size:.74rem}
+.t-iskor th,.t-iskor td{padding:8px 1px;text-align:center}
+.t-iskor th:first-child{width:36%;padding-left:5px;text-align:left;overflow-wrap:break-word}
+.t-iskor th:last-child,.t-iskor td:last-child{width:18%;font-weight:800}
+.t-iskor thead th:last-child{font-size:.58rem}
+.closing{padding:28px 16px}
+.to-top{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));width:44px;height:44px}
+.lb figure{max-width:94vw;padding:8px 8px 12px}
+}
+@media (max-width:360px){
+.section{padding-right:13px;padding-left:13px}
+.t-abstrak{font-size:.66rem}.t-abstrak thead th{padding-right:1px;padding-left:1px;font-size:.6rem}.t-abstrak th:first-child{width:23%}
+.t-iskor{font-size:.7rem}
+.g-collage{grid-template-columns:minmax(0,1fr)}
+.g-collage .writing-photo:not(:first-child) img{height:190px}
+.g-museum .writing-photo:not(:first-child){grid-template-columns:minmax(0,1fr)}
+.g-museum .writing-photo:nth-child(3) img{order:0}
+.g-museum .writing-photo:not(:first-child) img{height:180px}
+}
+@media (max-height:500px) and (orientation:landscape){.lb img{max-height:64vh}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition-duration:.01ms!important}.reveal-ready .rv{opacity:1;translate:none}}
+@media print{@page{size:portrait;margin:12mm}body{background:#fff}.page{width:100%;margin:0}.section,.cover{box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}.ribbon,.to-top,.lb,.doodle,.reading-progress{display:none!important}.reveal-ready .rv{opacity:1;translate:none}.document-frame{height:140mm}a{color:inherit}}
 </style>
 </head>
 <body>
@@ -234,7 +377,7 @@ h1{font-size:clamp(1.65rem,6.4vw,2.1rem)}
   <h2>Ang Bigat ng Bawat Butil</h2>
   <p class="writing-lead">Isang talumpati tungkol sa implasyon, mahal na pagkain, kalagayan ng magsasaka, at pananagutan sa kapakanan ng mamamayan.</p>
   <p class="writing-quote">“Ang tunay na lakas ng isang bansa ay hindi nasusukat sa dami ng makapangyarihang taong namumuno rito, kundi sa dignidad at kapakanan ng mga taong bumubuo rito.”</p>
-  <div class="writing-photo-grid">
+  <div class="writing-photo-grid g-collage">
     <figure class="writing-photo"><img src="talumpati-farmer.jpg" alt="Magsasakang Pilipino sa palayan"><figcaption>Mga magsasaka at ang halaga ng produksyon</figcaption></figure>
     <figure class="writing-photo"><img src="talumpati-market.jpg" alt="Traditional rice stall sa palengke"><figcaption>Presyo ng bigas sa palengke</figcaption></figure>
     <figure class="writing-photo"><img src="talumpati-family.jpg?v=20261128" alt="Pagkain at pangunahing pangangailangan sa hapag-kainan"><figcaption>Hapag-kainan at badyet ng pamilyang Pilipino</figcaption></figure>
@@ -320,7 +463,7 @@ h1{font-size:clamp(1.65rem,6.4vw,2.1rem)}
   <p>Sa bawat salitang isinusulat, may kuwentong naghihintay na maibahagi. Para kay Althea M. Lagazon na mas kilala bilang “Thea,” ang pagsusulat ay hindi lamang isang kasanayan, kundi isang hilig na patuloy na humuhubog sa kaniyang pagkatao bilang mag-aaral at mamamahayag. Kasalukuyan siyang nag-aaral sa Baitang 12 STEM-A ng La Verdad Christian College, kung saan nagsisilbi siyang Sports Editor ng publikasyon ng paaralan.</p>
   <p>Nagsimula ang kaniyang paglalakbay sa campus journalism noong siya ay nag-aaral pa sa Lourdes Elementary School. Mula Baitang 1 hanggang Baitang 6, naging Feature Writer siya at lumahok hanggang Division Schools Press Conference (DSPC) at dalawang Regional Schools Press Conference (RSPC). Mula Baitang 10 hanggang ngayon sa Baitang 12, pinili niyang tahakin ang larangan ng Sports Writing, kung saan patuloy niyang hinasa ang kaniyang kakayahan sa pagsasalaysay ng mga pangyayaring pampalakasan.</p>
   <p>Para kay Althea, ang pamamahayag ay hindi lamang tungkol sa pagsusulat, kundi tungkol din sa pagbibigay-kaalaman, paglalahad ng katotohanan, at pagbibigay-halaga sa bawat kuwentong nararapat marinig. Sa pagpasok niya sa kolehiyo, pangarap niyang tahakin ang larangan ng arkitektura habang patuloy pa ring pinagyayaman ang kaniyang hilig at pagmamahal sa pagsusulat.</p>
-  <div class="writing-photo-grid">
+  <div class="writing-photo-grid g-polaroid">
     <figure class="writing-photo"><img src="althea-award.jpg" alt="Althea na may medalya at tropeo"><figcaption>Pagkilala at medalya sa kompetisyon</figcaption></figure>
     <figure class="writing-photo"><img src="althea-medals.jpg" alt="Mga medalya at kagamitang pangpribado ni Althea"><figcaption>Mga parangal at tagumpay</figcaption></figure>
     <figure class="writing-photo"><img src="althea-press.jpg" alt="Si Althea kasama ang kapwa miyembro ng press"><figcaption>Campus journalism at pangkat na press</figcaption></figure>
@@ -332,7 +475,7 @@ h1{font-size:clamp(1.65rem,6.4vw,2.1rem)}
   <h2>Propesyonal na Pagkakakilanlan ni Dr. Fe del Mundo</h2>
   <p>Sa larangan ng medisina, namukod-tangi si Dr. Fe Villanueva del Mundo hindi lamang dahil sa kaniyang husay bilang manggagamot, kundi dahil sa malasakit na inialay niya sa kalusugan ng mga bata. Ipinanganak siya noong Nobyembre 27, 1911, sa Intramuros, Maynila. Nagtapos siya bilang valedictorian sa University of the Philippines College of Medicine noong 1933 at ipinagpatuloy ang pag-aaral at pagsasanay sa Estados Unidos. Pinili niyang bumalik sa sariling bayan upang maglingkod, partikular sa mga batang nangangailangan ng tulong matapos ang Ikalawang Digmaang Pandaigdig.</p>
   <p>Noong 1957, itinatag niya ang Children’s Medical Center at nagdisenyo rin ng isang abot-kayang incubator na gawa sa kawayan. Natanggap niya ang Ramon Magsaysay Award noong 1977 at ipinangalan sa kaniya ang pagkilalang National Scientist noong 1980. Iniwan ni Dr. del Mundo ang isang pamana na nagpapaalala na ang kaalaman at kakayahan ay higit na nagiging mahalaga kapag inilalaan sa kapakanan at buhay ng iba.</p>
-  <div class="writing-photo-grid">
+  <div class="writing-photo-grid g-museum">
     <figure class="writing-photo"><img src="fe-del-mundo.jpg" alt="Si Dr. Fe del Mundo"><figcaption>Dr. Fe del Mundo</figcaption></figure>
     <figure class="writing-photo"><img src="fe-medical-real.jpg" alt="Doktor na naglilingkod sa medikal na pasyente"><figcaption>Paglilingkod sa kalusugan ng bata</figcaption></figure>
     <figure class="writing-photo"><img src="fe-baby-real.jpg" alt="Pangangalaga sa sanggol at bagong silang"><figcaption>Pangangalaga sa mga bagong silang</figcaption></figure>
@@ -347,7 +490,7 @@ h1{font-size:clamp(1.65rem,6.4vw,2.1rem)}
   <p>Higit pa sa pagiging pasyalan, mahalagang kilalanin ang Tung-ab bilang bahagi ng mas malawak na likas at pangkomunidad na yaman ng Floridablanca. Ang bayan ay may mahabang kasaysayan na nagsimula sa Hacienda de San Jose de Calampaui noong 1823 at nakilala bilang Pueblo de Floridablanca noong 1867. Kinikilala rin ang lugar bilang tahanan ng maraming pamilyang Ayta, kaya mas nauunawaan kong ang mga ilog, bukal, at kabundukan ay bahagi ng buhay at kabuhayan ng mga pamayanang nakapaligid dito.</p>
   <p>Habang pinagmamasdan ko ang paligid, napagtanto kong ang ganitong mga lugar ay dapat pahalagahan at pangalagaan. Ang pagtatapon ng basura kung saan-saan, pagsira sa mga halaman, at kawalan ng disiplina ng mga bisita ay maaaring unti-unting makasira sa kagandahang dahilan kung bakit dinadayo ang lugar. Bilang mga bumibisita, responsibilidad nating tiyaking hindi tayo nag-iiwan ng anumang makapipinsala sa kalikasan.</p>
   <p>Sa huli, ang Tung-ab ay hindi lamang isang lugar na aking napuntahan, kundi isang karanasang mananatili sa aking alaala. Sapagkat sa gitna ng ingay at bilis ng mundo, may mga lugar na nagpapaalala sa atin na ang tunay na pahinga ay hindi lamang matatagpuan sa isang destinasyon, kundi sa mga sandaling nagbibigay sa atin ng kapayapaan.</p>
-  <div class="writing-photo-grid">
+  <div class="writing-photo-grid g-postcard">
     <figure class="writing-photo" data-aspect="landscape"><img src="1.jpg?v=20261128" alt="Malinaw na ilog at malalaking bato sa Tung-ab Lagoon"><figcaption>Ang malinaw na ilog at malalaking bato sa Tung-ab Lagoon</figcaption></figure>
     <figure class="writing-photo" data-aspect="landscape"><img src="2.jpg?v=20261128" alt="Malinaw na lawa at kalikasan"><figcaption>Tubig, gubat, at tahimik na pahinga</figcaption></figure>
     <figure class="writing-photo" data-aspect="landscape"><img src="3.jpg?v=20261128" alt="Mossy rocks at mga sanga sa bahagi ng Tung-ab Lagoon"><figcaption>Mga talampas at gubat na sumasaksi sa paglalakbay</figcaption></figure>
@@ -364,7 +507,7 @@ h1{font-size:clamp(1.65rem,6.4vw,2.1rem)}
   <p>Nagpakita ang paired t-test ng makabuluhang pagkakaiba sa pagganap bago at pagkatapos ng interbensiyon (<strong>t = 15.34, p = 0.000</strong>). Ipinakita rin ng Cohen’s d na <strong>1.25</strong> ang malaking epekto ng sanayang-aklat. Sa pre-test, 42.58% ang kabuuang proficiency level; sa post-test, umabot ito sa 86.88%.</p>
   <h3>Disenyo at mga pangunahing resulta</h3>
   <div class="data-table-wrap">
-    <table class="data-table">
+    <table class="data-table t-abstrak">
       <thead><tr><th>Pagsukat</th><th>Talasalitaan</th><th>Pag-unawa sa Binasa</th><th>Kabuuan</th></tr></thead>
       <tbody>
         <tr><th>Pre-test mean</th><td>13.45</td><td>12.10</td><td>12.78</td></tr>
@@ -474,7 +617,7 @@ h1{font-size:clamp(1.65rem,6.4vw,2.1rem)}
   <p>Maglagay ng puntos batay sa kontribusyon ng bawat miyembro sa pagsasagawa ng panukalang proyekto, mula sa pagpaplano hanggang sa implementasyon nito. Pinakamataas na iskor: 50 puntos bawat miyembro.</p>
   <h3>Gabay sa pagmamarka</h3>
   <div class="data-table-wrap">
-    <table class="data-table">
+    <table class="data-table t-gabay">
       <thead><tr><th>Iskor</th><th>Paglalarawan</th></tr></thead>
       <tbody>
         <tr><th>10–9</th><td>Nagpapakita ng higit sa inaasahang kontribusyon at masidhing pagsisikap.</td></tr>
@@ -488,7 +631,7 @@ h1{font-size:clamp(1.65rem,6.4vw,2.1rem)}
   <h3>Mga pamantayan at iskor</h3>
   <p>Ang bawat miyembro ay binigyan ng iskor sa limang pamantayan: (1) preparasyon sa proyekto at pagkumpleto ng gawaing ibinigay, gaya ng pagsasaliksik, pagsulat, o survey; (2) pakikitungo sa kapwa miyembro, paggalang, at pakikipagtulungan; (3) kaangkupan ng pag-uugali, pagsuporta sa mga kasapi, at pagtulong sa paglutas ng suliranin; (4) pagiging consistent at aktibo sa proyekto; at (5) pagbabahagi ng impormasyon at makabuluhang suhestyon.</p>
   <div class="data-table-wrap">
-    <table class="data-table">
+    <table class="data-table t-iskor">
       <thead><tr><th>Pangalan ng Miyembro</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>Kabuuan /50</th></tr></thead>
       <tbody>
         <tr><th>Lacap, Kristof Andrei</th><td>4</td><td>4</td><td>4</td><td>3</td><td>5</td><td>20</td></tr>
@@ -528,22 +671,20 @@ h1{font-size:clamp(1.65rem,6.4vw,2.1rem)}
     "scene-3-koro.jpg": "",
     "scene-4-popoy.jpg": "",
     "scene-5-tagumpay.jpg": "",
-    "lvcc-1.jpg": "",
-    "lvcc-2.jpg": "",
-    "lvcc-3.jpg": "",
+    "althea-award.jpg": "",
+    "althea-medals.jpg": "",
+    "althea-press.jpg": "",
     "fe-del-mundo.jpg": "",
     "fe-medical-real.jpg": "",
     "fe-baby-real.jpg": "",
-    "pampanga-road.jpg": "",
-    "pampanga-arayat.jpg": "",
-    "pampanga-lantern.jpg": "",
-    "pampanga-lantern-banner.jpg": "",
-    "sanaysay-floridablanca.jpg": "",
-    "sanaysay-lagoon.jpg": "",
-    "sanaysay-community.jpg": "",
+    "1.jpg": "",
+    "2.jpg": "",
+    "3.jpg": "",
+    "dahon-ng-pagpapatibay.png": "",
+    "lagdangpangkat.png": "",
   };
   document.querySelectorAll("img").forEach((img) => {
-    const key = (img.getAttribute("src") || "").split("/").pop();
+    const key = (img.getAttribute("src") || "").split("?")[0].split("/").pop();
     const url = (IMAGE_LINKS[key] || "").trim();
     if (url) { img.referrerPolicy = "no-referrer"; img.src = url; }
   });
@@ -556,8 +697,15 @@ h1{font-size:clamp(1.65rem,6.4vw,2.1rem)}
     else img.addEventListener("error", miss, { once: true });
   });
   d.querySelectorAll(".frame").forEach((f) => {
-    const img = f.querySelector("img"), hint = f.querySelector(".hint");
+    const img = f.querySelector("img");
     if (!img) return;
+    let hint = f.querySelector(".hint");
+    if (!hint) {
+      hint = d.createElement("span");
+      hint.className = "hint";
+      hint.textContent = "📷 Ilagay ang screenshot: " + (f.dataset.hint || "");
+      f.appendChild(hint);
+    }
     const sync = () => {
       if (hint) hint.style.display = img.style.display === "none" ? "" : "none";
     };
@@ -584,7 +732,7 @@ h1{font-size:clamp(1.65rem,6.4vw,2.1rem)}
     root.classList.add("reveal-ready");
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    }), { threshold: .1 });
+    }), { threshold: 0, rootMargin: "0px 0px -40px 0px" });
     targets.forEach((t) => { t.classList.add("rv"); io.observe(t); });
   }
 
@@ -612,20 +760,30 @@ h1{font-size:clamp(1.65rem,6.4vw,2.1rem)}
   const lb = d.createElement("div");
   lb.className = "lb"; lb.innerHTML = "<figure><img alt=''><figcaption></figcaption></figure>";
   d.body.appendChild(lb);
+  const loaded = (i) => i.complete && i.naturalWidth > 0;
+  d.querySelectorAll(".writing-photo, .frame, .approval-image").forEach((el) => {
+    el.tabIndex = 0;
+    el.setAttribute("role", "button");
+    const img = el.matches("img") ? el : el.querySelector("img");
+    el.setAttribute("aria-label", "Palakihin ang larawan: " + img.alt);
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); }
+    });
+  });
   const open = (src, alt, cap) => {
     const i = lb.querySelector("img");
     i.src = src; i.alt = alt; lb.querySelector("figcaption").textContent = cap; lb.classList.add("open");
   };
   d.querySelectorAll(".writing-photo").forEach((f) => f.addEventListener("click", () => {
     const i = f.querySelector("img");
-    open(i.src, i.alt, f.querySelector("figcaption")?.textContent || "");
+    if (loaded(i)) open(i.src, i.alt, f.querySelector("figcaption")?.textContent || "");
   }));
   d.querySelectorAll(".frame").forEach((f) => f.addEventListener("click", () => {
     const i = f.querySelector("img");
-    if (i.style.display !== "none") open(i.src, i.alt, f.dataset.hint);
+    if (loaded(i)) open(i.src, i.alt, f.dataset.hint);
   }));
   d.querySelectorAll(".approval-image").forEach((i) => i.addEventListener("click", () => {
-    open(i.src, i.alt, i.closest(".approval-card")?.querySelector("h3")?.textContent || i.alt);
+    if (loaded(i)) open(i.src, i.alt, i.closest(".approval-card")?.querySelector("h3")?.textContent || i.alt);
   }));
   lb.addEventListener("click", () => lb.classList.remove("open"));
   d.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.classList.remove("open"); });
