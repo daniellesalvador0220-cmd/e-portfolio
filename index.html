@@ -45,9 +45,10 @@ h1{margin:0;color:#1767b7;font-family:var(--mono);font-size:clamp(2.15rem,7vw,4.
 #nilalaman::before{background:#f5d166;content:"SIMULA"}
 #talumpati::before{background:#f39ab9;content:"TALUMPATI"}
 #sinopsis::before{background:#8dc5e4;content:"SINOPSIS"}
-#talambuhay-althea::before,#talambuhay-fe::before{background:#a9d8bd;content:"TALAMBUHAY"}
+#talambuhay-althea::before,#talambuhay-fe::before{background:#a9d8bd;content:"BIONOTE"}
 #sanaysay::before{background:#f1a66e;content:"LAKBAY-SANAYSAY"}
-#abstrak::before,#pananaliksik-buong::before{background:#c5b2e2;content:"PAGSUSURI"}
+#abstrak::before{background:#c5b2e2;content:"ABSTRAK"}
+#sanggunian::before{background:#f5d166;content:"SANGGUNIAN"}
 #pangkat::before{background:#a9d8bd;content:"PANGKAT"}
 #peer-evaluation::before{background:#c5b2e2;content:"EVALUATION"}
 .section-label{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;padding:5px 11px;border:1px solid #a7c7e1;border-radius:4px;background:#e8f3fc;box-shadow:2px 2px 0 #c6dcef;color:#1b65a8;font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
@@ -105,11 +106,10 @@ h3{margin:0 0 8px;color:#24577f;font-size:1.25rem}
 .scene-tag{display:inline-block;margin-top:10px;padding:2px 9px;border:1px dashed #74a8ce;border-radius:99px;background:#edf7ff;color:#285d88;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 
 /* RESEARCH / TABLES */
-.research-card{position:relative;padding:clamp(22px,5vw,36px);border:1px solid #b7d0e3;border-left:6px solid #3281bf;border-radius:5px;background:repeating-linear-gradient(to bottom,transparent 0 31px,#dceaf5 32px,transparent 33px),#f7fbff;box-shadow:4px 5px 0 #d7d0c2}
-.research-card p:last-child{margin-bottom:0}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
-.tags li{padding:5px 10px;border:1px solid #c1d9eb;border-radius:4px;background:#eaf5ff;color:#205a8d;font-size:.78rem;font-weight:700}
-.tags li:nth-child(2n){border-color:#eed0dd;background:#fff0f6;color:#874b69}
+.references{margin:0;padding-left:24px}
+.references li{margin:0 0 14px;padding-left:5px;overflow-wrap:anywhere}
+.references li:last-child{margin-bottom:0}
+.references a{overflow-wrap:anywhere}
 .data-table-wrap{overflow-x:auto;margin:20px 0}
 .data-table{width:100%;border-collapse:collapse;font-size:.88rem}
 .data-table th,.data-table td{padding:9px 10px;border:1px solid var(--line);text-align:left}
@@ -293,7 +293,6 @@ h3{font-size:1.1rem}
 .writing-quote::before{left:8px;font-size:3.6rem}
 .writing-photo figcaption{font-size:.78rem}
 .scene{padding:12px;gap:12px}
-.research-card{padding:20px 16px}
 .approval-card{padding:8px}
 .data-table{font-size:.8rem}
 .data-table th,.data-table td{padding:8px 6px}
@@ -301,9 +300,6 @@ h3{font-size:1.1rem}
 .data-table td:not(:first-child){text-align:center}
 .t-gabay th{width:52px;text-align:center}
 .t-gabay td:not(:first-child){text-align:left}
-.t-abstrak{table-layout:fixed;font-size:.72rem}
-.t-abstrak th,.t-abstrak td{padding:7px 3px;overflow-wrap:anywhere;hyphens:auto}
-.t-abstrak th:first-child{width:27%}
 .t-iskor{table-layout:fixed;font-size:.74rem}
 .t-iskor th,.t-iskor td{padding:8px 1px;text-align:center}
 .t-iskor th:first-child{width:36%;padding-left:5px;text-align:left;overflow-wrap:break-word}
@@ -315,7 +311,6 @@ h3{font-size:1.1rem}
 }
 @media (max-width:360px){
 .section{padding-right:13px;padding-left:13px}
-.t-abstrak{font-size:.66rem}.t-abstrak thead th{padding-right:1px;padding-left:1px;font-size:.6rem}.t-abstrak th:first-child{width:23%}
 .t-iskor{font-size:.7rem}
 .g-collage{grid-template-columns:minmax(0,1fr)}
 .g-collage .writing-photo:not(:first-child) img{height:190px}
@@ -350,20 +345,19 @@ h3{font-size:1.1rem}
 </nav>
 
 <section class="section" id="nilalaman">
-  <p class="section-label">01 · Paunang Salita</p>
+  <p class="section-label">Paunang Salita</p>
   <h2>Pagkatuto sa bawat pahina</h2>
   <p class="intro">Ang portfolio na ito ay kalipunan ng mga sulatin, pananaliksik, at pagninilay na nagpapakita ng aming pag-unlad sa paggamit ng wikang Filipino. Bawat akda ay pagkakataong magsuri, magpahayag, at matuto mula sa mga karanasan at ideyang mahalaga sa aming komunidad.</p>
   <div class="contents" aria-label="Talaan ng nilalaman">
-    <a href="#talumpati"><b>02</b> Talumpati</a>
-    <a href="#sinopsis"><b>03</b> Sinopsis</a>
-    <a href="#talambuhay-althea"><b>04</b> Talambuhay ni Althea</a>
-    <a href="#talambuhay-fe"><b>05</b> Talambuhay ni Dr. Fe del Mundo</a>
-    <a href="#sanaysay"><b>06</b> Lakbay-Sanaysay</a>
-    <a href="#abstrak"><b>08</b> Abstrak</a>
-    <a href="#pananaliksik-buong"><b>09</b> Buong pananaliksik</a>
-    <a href="#pagninilay"><b>10</b> Repleksyon</a>
-    <a href="#pangkat"><b>11</b> Dahon ng pagpapatibay</a>
-    <a href="#peer-evaluation"><b>12</b> Peer evaluation</a>
+    <a href="#sinopsis"><b>01</b> Sinopsis</a>
+    <a href="#abstrak"><b>02</b> Abstrak</a>
+    <a href="#talambuhay-althea"><b>03</b> Bionote</a>
+    <a href="#talumpati"><b>04</b> Talumpati</a>
+    <a href="#sanaysay"><b>05</b> Lakbay-Sanaysay</a>
+    <a href="#pagninilay"><b>06</b> Repleksyon</a>
+    <a href="#sanggunian"><b>07</b> Sanggunian</a>
+    <a href="#pangkat"><b>08</b> Dahon ng pagpapatibay</a>
+    <a href="#peer-evaluation"><b>09</b> Peer evaluation</a>
   </div>
   <div class="learning-passport" aria-label="Mga layunin ng portfolio">
     <div class="passport-stamp"><span aria-hidden="true">✎</span><strong>PAGSULAT</strong><small>Pagpapahayag ng ideya</small></div>
@@ -372,8 +366,71 @@ h3{font-size:1.1rem}
   </div>
 </section>
 
+<section class="section" id="sinopsis">
+  <p class="section-label">01 · Sinopsis</p>
+  <h2>Mga Munting Tinig</h2>
+  <p>Bitbit ang pusong puno ng pangarap at pag-asa, pinili ng bagong gurong si Melinda Santiago na magturo sa liblib at salat na baryo ng Malawig, at tinalikuran ang pangako ng mas maginhawang buhay sa ibang bansa. Sa kanyang pagdating, bumungad agad sa kanya ang mapait na realidad ng kahirapan: mga sirang silid-aralan, kakulangan sa mga aklat, bulok na sistema, at mga batang mas pinipiling magbanat ng buto sa bukid kaysa pumasok sa eskwela, na utos din ng kanilang mga magulang.</p>
+  <p>Naging instrumento siya upang mapukaw ang kanilang mga pag-asa dahil ginamit ni Melinda ang mahika at kapangyarihan ng musika. Binuo niya ang isang koro at masigasig na hinikayat ang mga mag-aaral, lalo na ang magkapatid na Popoy at Obet, na sumali sa isang panrehiyong patimpalak. Unti-unting nagliwanag ang kanilang mundo at natuto silang mangarap nang matayog. Ngunit sinubok ang kanilang tatag nang masawi si Popoy sa gitna ng malagim na sagupaan ng militar at mga rebelde.</p>
+  <p>Matapos ang lahat, pinili nilang gawing lakas ang kanilang matinding pighati. Sa tulong ng komunidad na nagising sa kanilang malasakit, inialay nila ang bawat nota at kanta para sa yumaong kaibigan at nakamit ang matamis na tagumpay. Pinatunayan ng mga munting tinig na ang edukasyon at paniniwala sa kakayahan ng bawat bata ang magsisilbing liwanag sa gitna ng dilim.</p>
+
+  <h3 style="margin-top:30px">🎞️ Ang Kuwento sa Limang Eksena</h3>
+  <p style="margin-bottom:0;text-align:left;color:#52645f">Sunud-sunod na eksena mula sa pelikula na bumubuod sa buong kuwento, mula sa pagdating ni Melinda hanggang sa tagumpay ng koro.</p>
+  <div class="storyboard">
+    <article class="scene">
+      <div class="frame" data-hint="Pagdating ni Melinda sa Malawig"><img src="scene-1-pagdating.jpg" alt="Eksena: dumating si Melinda Santiago sa baryo ng Malawig"></div>
+      <div class="scene-copy"><h3>Ang Pagdating sa Malawig</h3><p>Tinalikuran ni Melinda ang pangako ng mas maginhawang buhay sa ibang bansa upang magturo sa liblib na baryo. Agad niyang nasaksihan ang mga sirang silid-aralan at kakulangan sa mga aklat.</p><span class="scene-tag">Simula · Pagpili</span></div>
+    </article>
+    <article class="scene">
+      <div class="frame" data-hint="Mga batang nasa paaralan"><img src="scene-2-bukid.jpg" alt="Eksena: mga batang mag-aaral sa silid-aralan"></div>
+      <div class="scene-copy"><h3>Bukid o Paaralan?</h3><p>Mas pinipili ng maraming bata na magbanat ng buto sa bukid kaysa pumasok sa eskwela, at utos din ito ng kanilang mga magulang. Dito lumitaw ang pinakamalaking hamon ng kuwento.</p><span class="scene-tag">Suliranin · Kahirapan</span></div>
+    </article>
+    <article class="scene">
+      <div class="frame" data-hint="Si Melinda at ang pagtuturo sa mga bata"><img src="scene-3-koro.jpg" alt="Eksena: nagtuturo at humihikayat si Melinda sa mga bata"></div>
+      <div class="scene-copy"><h3>Ang Mahika ng Musika</h3><p>Binuo ni Melinda ang isang koro at hinikayat ang mga mag-aaral, lalo na ang magkapatid na Popoy at Obet, na sumali sa isang panrehiyong patimpalak. Unti-unting nagliwanag ang kanilang mundo.</p><span class="scene-tag">Pag-asa · Pangarap</span></div>
+    </article>
+    <article class="scene">
+      <div class="frame" data-hint="Ang pighati at hirap ng mga bata"><img src="scene-4-popoy.jpg" alt="Eksena: pagdurusa at mga hamon sa mga bata at sa komunidad"></div>
+      <div class="scene-copy"><h3>Ang Pagsubok at Pighati</h3><p>Nasawi si Popoy sa gitna ng malagim na sagupaan ng militar at mga rebelde. Sinubok nito ang tatag ng koro, ng magkapatid, at ng buong komunidad.</p><span class="scene-tag">Sukdulan · Pagkawala</span></div>
+    </article>
+    <article class="scene">
+      <div class="frame" data-hint="Tagumpay ng koro"><img src="scene-5-tagumpay.jpg" alt="Eksena: pagtatanghal at tagumpay ng munting koro"></div>
+      <div class="scene-copy"><h3>Awit para kay Popoy</h3><p>Ginawang lakas ang pighati. Sa tulong ng komunidad, inialay nila ang bawat nota at kanta para sa yumaong kaibigan at nakamit ang matamis na tagumpay.</p><span class="scene-tag">Wakas · Tagumpay</span></div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="abstrak">
+  <p class="section-label">02 · Abstrak</p>
+  <h2>Sanayang-Aklat: Epekto sa Pagpapalawak ng Talasalitaan at Pagpapaunlad ng Kasanayan sa Pag-Unawa sa Pagbasa ng mga Mag-Aaral</h2>
+  <p>Ang pagbasa ay marapat nating kilalanin bilang isang paglalakbay tungo sa pag-unawa sa mga kaisipang nakapaloob sa bawat pangungusap. Subalit paano makapagtataguyod ng makabuluhang pagkatuto kung ang mga salitang binabasa ay hindi lubos na nauunawaan? Nagsisilbing panimulang suliranin ito ng pag-aaral na naglalayong siyasatin ang bisa ng sanayang-aklat sa pagpapalawak ng talasalitaan at pagpapaunlad ng kasanayan sa pag-unawa sa pagbasa ng mga mag-aaral sa Baitang 9 ng Naga City Science High School. Gamit ang deskriptibo-komparatibong disenyo, isinagawa ang pananaliksik sa 109 mag-aaral mula sa tatlong seksiyon sa pamamagitan ng purposive sampling. Binuo ang kagamitang pampagkatuto sa ilalim ng ADDIE Model, na nagsilbing gabay sa pagbuo ng mga araling nakabatay sa kurikulum at iniangkop sa pangangailangan ng mga mag-aaral. Inihambing ang kanilang pagganap bago at matapos ang implementasyon sa pamamagitan ng pre-test at post-test. Mula sa panimulang mean na 12.78, na may antas na Umuunlad (Developing), umakyat ang pangkalahatang marka sa 17.38, na may antas na Masinop (Proficient). Ipinakita rin ng paired t-test ang makabuluhang pagkakaiba sa kanilang pagganap (t = 15.34, p = 0.000), habang nagtala ang Cohen's d ng 1.25, na nagpapahiwatig ng malaking epekto ng interbensiyon. Ipinahihiwatig ng mga natuklasang ito na ang paglinang sa kakayahang bumasa ay hindi nagtatapos sa pagkilala sa mga salita; higit itong nagiging makahulugan kapag nauunawaan ang mga ito. Dahil dito, inirerekomenda ang paggamit ng sanayang-aklat bilang suplementaryong kagamitan sa pagtuturo ng Filipino upang higit na malinang ang talasalitaan at pag-unawa sa pagbasa ng mga mag-aaral.</p>
+  <p><strong>Mga Susing-Salita:</strong> Sanayang-Aklat, Talasalitaan, Pag-unawa sa Pagbasa, ADDIE Model, Kasanayan sa Pagbasa, Interbensiyong Kagamitang Pampagtuturo</p>
+</section>
+
+<section class="section" id="talambuhay-althea">
+  <p class="section-label">03 · Bionote</p>
+  <h2>Tinta at Pangarap: Althea M. Lagazon</h2>
+  <p>Sa bawat salitang isinusulat, may kuwentong naghihintay na maibahagi. Para kay Althea M. Lagazon na mas kilala bilang “Thea,” ang pagsusulat ay hindi lamang isang kasanayan, kundi isang hilig na patuloy na humuhubog sa kaniyang pagkatao bilang mag-aaral at mamamahayag. Kasalukuyan siyang nag-aaral sa Baitang 12 STEM-A ng La Verdad Christian College, kung saan nagsisilbi siyang Sports Editor ng publikasyon ng paaralan.</p>
+  <p>Nagsimula ang kaniyang paglalakbay sa campus journalism noong siya ay nag-aaral pa sa Lourdes Elementary School. Mula Baitang 1 hanggang Baitang 6, naging Feature Writer siya at lumahok hanggang Division Schools Press Conference (DSPC) at dalawang Regional Schools Press Conference (RSPC). Mula Baitang 10 hanggang ngayon sa Baitang 12, pinili niyang tahakin ang larangan ng Sports Writing, kung saan patuloy niyang hinasa ang kaniyang kakayahan sa pagsasalaysay ng mga pangyayaring pampalakasan.</p>
+  <p>Para kay Althea, ang pamamahayag ay hindi lamang tungkol sa pagsusulat, kundi tungkol din sa pagbibigay-kaalaman, paglalahad ng katotohanan, at pagbibigay-halaga sa bawat kuwentong nararapat marinig. Sa pagpasok niya sa kolehiyo, pangarap niyang tahakin ang larangan ng arkitektura habang patuloy pa ring pinagyayaman ang kaniyang hilig at pagmamahal sa pagsusulat.</p>
+  <div class="writing-photo-grid g-polaroid">
+    <figure class="writing-photo"><img src="althea-award.jpg" alt="Althea na may medalya at tropeo"><figcaption>Pagkilala at medalya sa kompetisyon</figcaption></figure>
+    <figure class="writing-photo"><img src="althea-medals.jpg" alt="Mga medalya at kagamitang pangpribado ni Althea"><figcaption>Mga parangal at tagumpay</figcaption></figure>
+    <figure class="writing-photo"><img src="althea-press.jpg" alt="Si Althea kasama ang kapwa miyembro ng press"><figcaption>Campus journalism at pangkat na press</figcaption></figure>
+  </div>
+<div id="talambuhay-fe">
+  <h3 style="margin-top:30px">Talambuhay ni Dr. Fe del Mundo</h3>
+  <p>Sa larangan ng medisina, namukod-tangi si Dr. Fe Villanueva del Mundo hindi lamang dahil sa kaniyang husay bilang manggagamot, kundi dahil sa malasakit na inialay niya sa kalusugan ng mga bata. Ipinanganak siya noong Nobyembre 27, 1911, sa Intramuros, Maynila. Nagtapos siya bilang valedictorian sa University of the Philippines College of Medicine noong 1933 at ipinagpatuloy ang pag-aaral at pagsasanay sa Estados Unidos. Pinili niyang bumalik sa sariling bayan upang maglingkod, partikular sa mga batang nangangailangan ng tulong matapos ang Ikalawang Digmaang Pandaigdig.</p>
+  <p>Noong 1957, itinatag niya ang Children’s Medical Center at nagdisenyo rin ng isang abot-kayang incubator na gawa sa kawayan. Natanggap niya ang Ramon Magsaysay Award noong 1977 at ipinangalan sa kaniya ang pagkilalang National Scientist noong 1980. Iniwan ni Dr. del Mundo ang isang pamana na nagpapaalala na ang kaalaman at kakayahan ay higit na nagiging mahalaga kapag inilalaan sa kapakanan at buhay ng iba.</p>
+  <div class="writing-photo-grid g-museum">
+    <figure class="writing-photo"><img src="fe-del-mundo.jpg" alt="Si Dr. Fe del Mundo"><figcaption>Dr. Fe del Mundo</figcaption></figure>
+    <figure class="writing-photo"><img src="fe-medical-real.jpg" alt="Doktor na naglilingkod sa medikal na pasyente"><figcaption>Paglilingkod sa kalusugan ng bata</figcaption></figure>
+    <figure class="writing-photo"><img src="fe-baby-real.jpg" alt="Pangangalaga sa sanggol at bagong silang"><figcaption>Pangangalaga sa mga bagong silang</figcaption></figure>
+  </div>
+</div>
+</section>
+
 <section class="section" id="talumpati">
-  <p class="section-label">02 · Talumpati</p>
+  <p class="section-label">04 · Talumpati</p>
   <h2>Ang Bigat ng Bawat Butil</h2>
   <p class="writing-lead">Isang talumpati tungkol sa implasyon, mahal na pagkain, kalagayan ng magsasaka, at pananagutan sa kapakanan ng mamamayan.</p>
   <p class="writing-quote">“Ang tunay na lakas ng isang bansa ay hindi nasusukat sa dami ng makapangyarihang taong namumuno rito, kundi sa dignidad at kapakanan ng mga taong bumubuo rito.”</p>
@@ -424,66 +481,8 @@ h3{font-size:1.1rem}
   </div>
 </section>
 
-<section class="section" id="sinopsis">
-  <p class="section-label">03 · Sinopsis</p>
-  <h2>Mga Munting Tinig</h2>
-  <p>Bitbit ang pusong puno ng pangarap at pag-asa, pinili ng bagong gurong si Melinda Santiago na magturo sa liblib at salat na baryo ng Malawig, at tinalikuran ang pangako ng mas maginhawang buhay sa ibang bansa. Sa kanyang pagdating, bumungad agad sa kanya ang mapait na realidad ng kahirapan: mga sirang silid-aralan, kakulangan sa mga aklat, bulok na sistema, at mga batang mas pinipiling magbanat ng buto sa bukid kaysa pumasok sa eskwela, na utos din ng kanilang mga magulang.</p>
-  <p>Naging instrumento siya upang mapukaw ang kanilang mga pag-asa dahil ginamit ni Melinda ang mahika at kapangyarihan ng musika. Binuo niya ang isang koro at masigasig na hinikayat ang mga mag-aaral, lalo na ang magkapatid na Popoy at Obet, na sumali sa isang panrehiyong patimpalak. Unti-unting nagliwanag ang kanilang mundo at natuto silang mangarap nang matayog. Ngunit sinubok ang kanilang tatag nang masawi si Popoy sa gitna ng malagim na sagupaan ng militar at mga rebelde.</p>
-  <p>Matapos ang lahat, pinili nilang gawing lakas ang kanilang matinding pighati. Sa tulong ng komunidad na nagising sa kanilang malasakit, inialay nila ang bawat nota at kanta para sa yumaong kaibigan at nakamit ang matamis na tagumpay. Pinatunayan ng mga munting tinig na ang edukasyon at paniniwala sa kakayahan ng bawat bata ang magsisilbing liwanag sa gitna ng dilim.</p>
-
-  <h3 style="margin-top:30px">🎞️ Ang Kuwento sa Limang Eksena</h3>
-  <p style="margin-bottom:0;text-align:left;color:#52645f">Sunud-sunod na eksena mula sa pelikula na bumubuod sa buong kuwento, mula sa pagdating ni Melinda hanggang sa tagumpay ng koro.</p>
-  <div class="storyboard">
-    <article class="scene">
-      <div class="frame" data-hint="Pagdating ni Melinda sa Malawig"><img src="scene-1-pagdating.jpg" alt="Eksena: dumating si Melinda Santiago sa baryo ng Malawig"></div>
-      <div class="scene-copy"><h3>Ang Pagdating sa Malawig</h3><p>Tinalikuran ni Melinda ang pangako ng mas maginhawang buhay sa ibang bansa upang magturo sa liblib na baryo. Agad niyang nasaksihan ang mga sirang silid-aralan at kakulangan sa mga aklat.</p><span class="scene-tag">Simula · Pagpili</span></div>
-    </article>
-    <article class="scene">
-      <div class="frame" data-hint="Mga batang nasa paaralan"><img src="scene-2-bukid.jpg" alt="Eksena: mga batang mag-aaral sa silid-aralan"></div>
-      <div class="scene-copy"><h3>Bukid o Paaralan?</h3><p>Mas pinipili ng maraming bata na magbanat ng buto sa bukid kaysa pumasok sa eskwela, at utos din ito ng kanilang mga magulang. Dito lumitaw ang pinakamalaking hamon ng kuwento.</p><span class="scene-tag">Suliranin · Kahirapan</span></div>
-    </article>
-    <article class="scene">
-      <div class="frame" data-hint="Si Melinda at ang pagtuturo sa mga bata"><img src="scene-3-koro.jpg" alt="Eksena: nagtuturo at humihikayat si Melinda sa mga bata"></div>
-      <div class="scene-copy"><h3>Ang Mahika ng Musika</h3><p>Binuo ni Melinda ang isang koro at hinikayat ang mga mag-aaral, lalo na ang magkapatid na Popoy at Obet, na sumali sa isang panrehiyong patimpalak. Unti-unting nagliwanag ang kanilang mundo.</p><span class="scene-tag">Pag-asa · Pangarap</span></div>
-    </article>
-    <article class="scene">
-      <div class="frame" data-hint="Ang pighati at hirap ng mga bata"><img src="scene-4-popoy.jpg" alt="Eksena: pagdurusa at mga hamon sa mga bata at sa komunidad"></div>
-      <div class="scene-copy"><h3>Ang Pagsubok at Pighati</h3><p>Nasawi si Popoy sa gitna ng malagim na sagupaan ng militar at mga rebelde. Sinubok nito ang tatag ng koro, ng magkapatid, at ng buong komunidad.</p><span class="scene-tag">Sukdulan · Pagkawala</span></div>
-    </article>
-    <article class="scene">
-      <div class="frame" data-hint="Tagumpay ng koro"><img src="scene-5-tagumpay.jpg" alt="Eksena: pagtatanghal at tagumpay ng munting koro"></div>
-      <div class="scene-copy"><h3>Awit para kay Popoy</h3><p>Ginawang lakas ang pighati. Sa tulong ng komunidad, inialay nila ang bawat nota at kanta para sa yumaong kaibigan at nakamit ang matamis na tagumpay.</p><span class="scene-tag">Wakas · Tagumpay</span></div>
-    </article>
-  </div>
-</section>
-
-<section class="section" id="talambuhay-althea">
-  <p class="section-label">04 · Bionote</p>
-  <h2>Tinta at Pangarap: Althea M. Lagazon</h2>
-  <p>Sa bawat salitang isinusulat, may kuwentong naghihintay na maibahagi. Para kay Althea M. Lagazon na mas kilala bilang “Thea,” ang pagsusulat ay hindi lamang isang kasanayan, kundi isang hilig na patuloy na humuhubog sa kaniyang pagkatao bilang mag-aaral at mamamahayag. Kasalukuyan siyang nag-aaral sa Baitang 12 STEM-A ng La Verdad Christian College, kung saan nagsisilbi siyang Sports Editor ng publikasyon ng paaralan.</p>
-  <p>Nagsimula ang kaniyang paglalakbay sa campus journalism noong siya ay nag-aaral pa sa Lourdes Elementary School. Mula Baitang 1 hanggang Baitang 6, naging Feature Writer siya at lumahok hanggang Division Schools Press Conference (DSPC) at dalawang Regional Schools Press Conference (RSPC). Mula Baitang 10 hanggang ngayon sa Baitang 12, pinili niyang tahakin ang larangan ng Sports Writing, kung saan patuloy niyang hinasa ang kaniyang kakayahan sa pagsasalaysay ng mga pangyayaring pampalakasan.</p>
-  <p>Para kay Althea, ang pamamahayag ay hindi lamang tungkol sa pagsusulat, kundi tungkol din sa pagbibigay-kaalaman, paglalahad ng katotohanan, at pagbibigay-halaga sa bawat kuwentong nararapat marinig. Sa pagpasok niya sa kolehiyo, pangarap niyang tahakin ang larangan ng arkitektura habang patuloy pa ring pinagyayaman ang kaniyang hilig at pagmamahal sa pagsusulat.</p>
-  <div class="writing-photo-grid g-polaroid">
-    <figure class="writing-photo"><img src="althea-award.jpg" alt="Althea na may medalya at tropeo"><figcaption>Pagkilala at medalya sa kompetisyon</figcaption></figure>
-    <figure class="writing-photo"><img src="althea-medals.jpg" alt="Mga medalya at kagamitang pangpribado ni Althea"><figcaption>Mga parangal at tagumpay</figcaption></figure>
-    <figure class="writing-photo"><img src="althea-press.jpg" alt="Si Althea kasama ang kapwa miyembro ng press"><figcaption>Campus journalism at pangkat na press</figcaption></figure>
-  </div>
-</section>
-
-<section class="section" id="talambuhay-fe">
-  <p class="section-label">05 · Talambuhay</p>
-  <h2>Propesyonal na Pagkakakilanlan ni Dr. Fe del Mundo</h2>
-  <p>Sa larangan ng medisina, namukod-tangi si Dr. Fe Villanueva del Mundo hindi lamang dahil sa kaniyang husay bilang manggagamot, kundi dahil sa malasakit na inialay niya sa kalusugan ng mga bata. Ipinanganak siya noong Nobyembre 27, 1911, sa Intramuros, Maynila. Nagtapos siya bilang valedictorian sa University of the Philippines College of Medicine noong 1933 at ipinagpatuloy ang pag-aaral at pagsasanay sa Estados Unidos. Pinili niyang bumalik sa sariling bayan upang maglingkod, partikular sa mga batang nangangailangan ng tulong matapos ang Ikalawang Digmaang Pandaigdig.</p>
-  <p>Noong 1957, itinatag niya ang Children’s Medical Center at nagdisenyo rin ng isang abot-kayang incubator na gawa sa kawayan. Natanggap niya ang Ramon Magsaysay Award noong 1977 at ipinangalan sa kaniya ang pagkilalang National Scientist noong 1980. Iniwan ni Dr. del Mundo ang isang pamana na nagpapaalala na ang kaalaman at kakayahan ay higit na nagiging mahalaga kapag inilalaan sa kapakanan at buhay ng iba.</p>
-  <div class="writing-photo-grid g-museum">
-    <figure class="writing-photo"><img src="fe-del-mundo.jpg" alt="Si Dr. Fe del Mundo"><figcaption>Dr. Fe del Mundo</figcaption></figure>
-    <figure class="writing-photo"><img src="fe-medical-real.jpg" alt="Doktor na naglilingkod sa medikal na pasyente"><figcaption>Paglilingkod sa kalusugan ng bata</figcaption></figure>
-    <figure class="writing-photo"><img src="fe-baby-real.jpg" alt="Pangangalaga sa sanggol at bagong silang"><figcaption>Pangangalaga sa mga bagong silang</figcaption></figure>
-  </div>
-</section>
-
 <section class="section" id="sanaysay">
-  <p class="section-label">06 · Lakbay-Sanaysay</p>
+  <p class="section-label">05 · Lakbay-Sanaysay</p>
   <h2>Tung-ab Lagoon: Isang Hinto sa Gitna ng Paglalakbay</h2>
   <p>May mga lugar na hindi kailangang maging tanyag upang maging karapat-dapat puntahan. Minsan, sapat na ang taglay nitong likas na ganda upang pansamantalang makalimutan ang ingay at pagod ng pang-araw-araw na buhay. Isa sa mga lugar na nag-iwan ng magandang alaala sa akin ay ang Tung-ab Lagoon sa Camachile, Floridablanca, Pampanga. Sa unang tingin, maaaring isa lamang itong payak na pasyalan, ngunit para sa akin, naging lugar ito ng pahinga, kasiyahan, at makabuluhang karanasan kasama ang aking mga kaklase noong ika-11 baitang.</p>
   <p>Nang makarating kami roon, agad kong napansin ang malinaw at umaagos na tubig, ang mga luntiang kabundukang nakapaligid dito, at ang sariwang hanging tila nag-aanyayang huminto muna at namnamin ang kapaligiran. Sa halip na busina at ingay ng mga sasakyan, lagaslas ng tubig at mga tinig ng mga taong nagbabahagi ng parehong kasiyahan ang maririnig. Naging bahagi rin ng karanasan ang paglalakad, pag-akyat, at paglangoy sa malamig na tubig. Sa bawat tawanan at biruan, unti-unting nabuo ang mga sandaling hindi kayang tumbasan ng simpleng pagbisita lamang sa isang lugar.</p>
@@ -497,54 +496,8 @@ h3{font-size:1.1rem}
   </div>
 </section>
 
-<section class="section" id="abstrak">
-  <p class="section-label">08 · Abstrak</p>
-  <h2>Sanayang-Aklat sa Pagpapalawak ng Talasalitaan</h2>
-  <p class="writing-lead"><strong>Sanayang-Aklat: Epekto sa Pagpapalawak ng Talasalitaan at Pagpapaunlad ng Kasanayan sa Pag-Unawa sa Pagbasa ng mga Mag-Aaral.</strong></p>
-  <p>May-akda: Arlene G. Padrique at Fausto C. Romero Jr., PhD, Naga College Foundation Inc. Inilathala sa Volume 2, Issue 6 (2026), pahina 1494–1508, noong Hunyo 10, 2026. DOI: 10.5281/zenodo.20621099.</p>
-  <p>Ang pagbasa ay isang paglalakbay tungo sa pag-unawa sa mga kaisipang nakapaloob sa bawat pangungusap. Ang pag-aaral na ito ay nagsiyasat sa bisa ng sanayang-aklat sa pagpapalawak ng talasalitaan at pagpapaunlad ng kasanayan sa pag-unawa sa pagbasa ng mga mag-aaral sa Baitang 9 ng Naga City Science High School. Gumamit ito ng deskriptibo-komparatibong disenyo at isinagawa sa 109 mag-aaral mula sa tatlong seksiyon sa pamamagitan ng purposive sampling.</p>
-  <p>Binuo ang kagamitang pampagkatuto sa ilalim ng <strong>ADDIE Model</strong> at naayon sa K-12 Curriculum Guide at pangangailangan ng mga mag-aaral. Inihambing ang pagganap bago at matapos ang implementasyon sa pamamagitan ng pre-test at post-test. Mula sa panimulang mean na <strong>12.78</strong>, na may antas na “Umuunlad,” umakyat ang kabuuang marka sa <strong>17.38</strong>, na may antas na “Masinop (Proficient).”</p>
-  <p>Nagpakita ang paired t-test ng makabuluhang pagkakaiba sa pagganap bago at pagkatapos ng interbensiyon (<strong>t = 15.34, p = 0.000</strong>). Ipinakita rin ng Cohen’s d na <strong>1.25</strong> ang malaking epekto ng sanayang-aklat. Sa pre-test, 42.58% ang kabuuang proficiency level; sa post-test, umabot ito sa 86.88%.</p>
-  <h3>Disenyo at mga pangunahing resulta</h3>
-  <div class="data-table-wrap">
-    <table class="data-table t-abstrak">
-      <thead><tr><th>Pagsukat</th><th>Talasalitaan</th><th>Pag-unawa sa Binasa</th><th>Kabuuan</th></tr></thead>
-      <tbody>
-        <tr><th>Pre-test mean</th><td>13.45</td><td>12.10</td><td>12.78</td></tr>
-        <tr><th>Pre-test SD</th><td>2.15</td><td>2.50</td><td>2.33</td></tr>
-        <tr><th>Post-test mean</th><td>17.85</td><td>16.90</td><td>17.38</td></tr>
-        <tr><th>Post-test SD</th><td>1.10</td><td>1.25</td><td>1.18</td></tr>
-        <tr><th>Antas matapos</th><td>Napakataas</td><td>Mataas</td><td>Masinop</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p>Ginamit ang Mean at Standard Deviation, Proficiency Level Matrix, Frequency at Percentage, paired t-test, at Cohen’s d sa pagsusuri ng datos. Sinunod ang informed consent, confidentiality, anonymity, at Data Privacy Act of 2012 sa proseso ng pananaliksik.</p>
-  <p><strong>Konklusyon:</strong> Nagdulot ang sanayang-aklat ng malaki at makabuluhang pag-unlad sa kakayahan sa pagbasa. Napatunayang de-kalidad at mabisang interbensiyonal na kagamitan ang disenyong ADDIE at mahalaga ang lokal at kontekstwalisadong materyal sa pagpapataas ng literasiya sa Filipino.</p>
-  <p><strong>Rekomendasyon:</strong> Gamitin ang sanayang-aklat bilang suplementaryong kagamitan sa Baitang 9, pag-ugnayin ang bokabularyo sa aktuwal na pagsulat at pakikipagtalastasan, suportahan ang lokalisasyon ng materyales, at patuloy na subukin ang disenyo sa iba pang antas.</p>
-  <p><strong>Mga susing-salita:</strong> sanayang-aklat, talasalitaan, pag-unawa sa pagbasa, ADDIE Model.</p>
-</section>
-
-<section class="section" id="pananaliksik-buong">
-  <p class="section-label">09 · Pananaliksik</p>
-  <h2>Buong Presentasyon ng Pananaliksik</h2>
-  <p class="intro">Pamagat: <strong>Sanayang-Aklat: Epekto sa Pagpapalawak ng Talasalitaan at Pagpapaunlad ng Kasanayan sa Pag-Unawa sa Pagbasa ng mga Mag-Aaral</strong></p>
-  <div class="research-card">
-    <h3>Layunin at Suliranin</h3>
-    <p>Siyasatin ang bisa ng isang lokal at kontekstwalisadong sanayang-aklat sa pagpapalawak ng talasalitaan at pagpapaunlad ng komprehensiyon sa pagbasa ng mga mag-aaral sa Baitang 9.</p>
-    <h3>Disenyo at Kalahok</h3>
-    <p>Deskriptibo-komparatibong disenyo; 109 mag-aaral mula sa tatlong seksiyon ng Naga City Science High School; purposive sampling; pre-test at post-test.</p>
-    <h3>Metodolohiya</h3>
-    <p>Teacher-made test na binalidahan ng mga eksperto, ADDIE Model sa disenyo ng kagamitang pampagtuturo, at pagsusuring Mean, Standard Deviation, paired t-test, at Cohen’s d.</p>
-    <h3>Mga Natuklasan</h3>
-    <p>Ang kabuuang mean ay tumaas mula 12.78 tungo sa 17.38. Umunlad ang bilang mula “Umuunlad” sa pre-test tungo sa “Masinop” sa post-test. Makabuluhan ang pagkakaiba (t = 15.34, p = 0.000), na may malaking effect size (d = 1.25).</p>
-    <h3>Konklusyon at Rekomendasyon</h3>
-    <p>Mabisang interbensiyonal na kagamitan ang sanayang-aklat. Inirerekomenda ang malawakang paggamit nito sa Baitang 9, patuloy na pagsubok sa iba pang antas, at lokalisasyon ng mga aralin ayon sa kapaligiran at pangangailangan ng mga mag-aaral.</p>
-    <ul class="tags"><li>ADDIE Model</li><li>Talasalitaan</li><li>Pag-unawa sa pagbasa</li><li>109 kalahok</li></ul>
-  </div>
-</section>
-
 <section class="section reflection" id="pagninilay">
-  <p class="section-label">10 · Repleksyon</p>
+  <p class="section-label">06 · Repleksyon</p>
   <h2>Ang Aking Paglago Bilang Manunulat at Mamamayan</h2>
   <p>Sa paggawa ng mga gawaing ito, mas nakilala ko ang sarili ko bilang isang manunulat. Napagtanto kong hindi sapat ang pagkakaroon ng magagandang ideya kung hindi ko kayang ipahayag ang mga ito nang maayos. May mga pagkakataong nahirapan akong maghanap ng tamang mga salita o ayusin ang aking mga ideya, ngunit sa bawat gawain ay mas natutuhan kong maging maingat at mapanuri. Sinikap kong panindigan ang aking mga isinulat, gumamit ng tamang impormasyon, at maging tapat sa aking sariling pananaw. Nais ko ring maisabuhay ang mga aral ni Kristo sa pamamagitan ng pagiging makatarungan, maunawain, at magalang sa iba. Higit sa lahat, gusto kong gamitin ang pagsusulat hindi lamang para sa mga gawaing pampaaralan kundi bilang paraan upang maibahagi ang aking mga iniisip at makapagbigay ng bagong pananaw sa ibang tao.</p>
   <p>Matapos ang gawaing ito, nais kong maging isang manunulat na hindi natatakot magpahayag ng sariling saloobin, ngunit marunong ding makinig at umunawa sa iba. Bilang mamamayan, nais kong maging responsable sa mga salitang ginagamit ko at sa mga impormasyong ibinabahagi ko. Alam kong marami pa akong kailangang matutuhan, ngunit nais kong patuloy na pagbutihin ang aking kakayahan at gamitin ito sa paraang may kabuluhan sa iba.</p>
@@ -565,8 +518,37 @@ h3{font-size:1.1rem}
   <p class="reflection-end">“Gamitin ang pagsusulat upang magbahagi, umunawa, at magbigay-kabuluhan.”</p>
 </section>
 
+<section class="section" id="sanggunian">
+  <p class="section-label">07 · Sanggunian</p>
+  <h2>Sanggunian</h2>
+  <ol class="references">
+    <li>American Film Institute. (2002). <em>Small Voices (Mga Munting Tinig)</em>. AFI FEST. <a href="https://fest.afi.com/2002/asian-new-classics-2002/small-voices-mga-muntin-tinig/" target="_blank" rel="noopener noreferrer">https://fest.afi.com/2002/asian-new-classics-2002/small-voices-mga-muntin-tinig/</a></li>
+    <li>Department of Agriculture. (2026, February 13). <em>Rice import ban lifts palay prices nationwide</em>. <a href="https://www.da.gov.ph/rice-import-ban-lifts-palay-prices-nationwide/" target="_blank" rel="noopener noreferrer">https://www.da.gov.ph/rice-import-ban-lifts-palay-prices-nationwide/</a></li>
+    <li>Department of Agriculture. (2026, September 4). <em>Food prices keep inflation elevated despite August easing</em>. <a href="https://www.da.gov.ph/food-prices-keep-inflation-elevated-despite-august-easing/" target="_blank" rel="noopener noreferrer">https://www.da.gov.ph/food-prices-keep-inflation-elevated-despite-august-easing/</a></li>
+    <li>Department of Tourism. (n.d.). <em>Apung Iru fluvial parade</em>. Visit My Philippines. <a href="https://www.visitmyphilippines.com/index_title_CentralLuzonSalesManual_func_all_pid_7276_tbl_0.html" target="_blank" rel="noopener noreferrer">https://www.visitmyphilippines.com/index_title_CentralLuzonSalesManual_func_all_pid_7276_tbl_0.html</a></li>
+    <li>Food and Agriculture Organization of the United Nations. (2026, January 29). <em>GIEWS country brief: Philippines</em>. <a href="https://www.fao.org/giews/countrybrief/country.jsp?code=PHL&amp;lang=en" target="_blank" rel="noopener noreferrer">https://www.fao.org/giews/countrybrief/country.jsp?code=PHL&amp;lang=en</a></li>
+    <li>GMA Integrated News. (2026, July 2). <em>Thousands join Apung Iru fluvial festival in Pampanga</em>. <a href="https://www.gmanetwork.com/regionaltv/features/114647/thousands-join-apung-iru-fluvial-festival-in-pampanga/story/" target="_blank" rel="noopener noreferrer">https://www.gmanetwork.com/regionaltv/features/114647/thousands-join-apung-iru-fluvial-festival-in-pampanga/story/</a></li>
+    <li>National Academy of Science and Technology. (2001). <em>National scientists</em>. Department of Science and Technology. <a href="https://nast.dost.gov.ph/images/pdf%20files/Publications/Other%20Publications%20of%20NAST/NAST%20Silver%20Jubilee%202001/Silver%20NAST%20Mandate.pdf" target="_blank" rel="noopener noreferrer">https://nast.dost.gov.ph/images/pdf%20files/Publications/Other%20Publications%20of%20NAST/NAST%20Silver%20Jubilee%202001/Silver%20NAST%20Mandate.pdf</a></li>
+    <li>National Academy of Science and Technology. (2017, August 18). <em>National scientist: Del Mundo, Fe</em>. Department of Science and Technology. <a href="https://www.members.nast.dost.gov.ph/index.php/list-of-national-scientist/details/3/14" target="_blank" rel="noopener noreferrer">https://www.members.nast.dost.gov.ph/index.php/list-of-national-scientist/details/3/14</a></li>
+    <li>National Historical Commission of the Philippines. (n.d.). <em>Church of Apalit</em>. Philippine Historical Sites Registry. <a href="https://philhistoricsites.nhcp.gov.ph/registry_database/church-of-apalit/" target="_blank" rel="noopener noreferrer">https://philhistoricsites.nhcp.gov.ph/registry_database/church-of-apalit/</a></li>
+    <li>National Nutrition Council. (n.d.). <em>Dr. Fe del Mundo: Pediatrician, distinguished scholar, and humanitarian</em>. <a href="https://nnc.gov.ph/visayas-region/dr-fe-del-mundo-pediatrician-distinguished-scholar-and-humanitarian/" target="_blank" rel="noopener noreferrer">https://nnc.gov.ph/visayas-region/dr-fe-del-mundo-pediatrician-distinguished-scholar-and-humanitarian/</a></li>
+    <li>Philippine Information Agency. (2026, August 13). <em>Provincial council declares Pampanga under state of calamity</em>. <a href="https://pia.gov.ph/disaster-information-service/provincial-council-declares-pampanga-under-state-of-calamity" target="_blank" rel="noopener noreferrer">https://pia.gov.ph/disaster-information-service/provincial-council-declares-pampanga-under-state-of-calamity</a></li>
+    <li>Philippine Rice Research Institute. (n.d.). <em>Philippine Rice Research Institute</em>. <a href="https://www.philrice.gov.ph/" target="_blank" rel="noopener noreferrer">https://www.philrice.gov.ph/</a></li>
+    <li>Philippine Statistics Authority. (2026, July 7). <em>Summary inflation report: Consumer price index (2018=100), June 2026</em>. <a href="https://psa.gov.ph/content/summary-inflation-report-consumer-price-index-2018100-june-2026" target="_blank" rel="noopener noreferrer">https://psa.gov.ph/content/summary-inflation-report-consumer-price-index-2018100-june-2026</a></li>
+    <li>Philippine Statistics Authority. (2026, September 18). <em>Price situationer of selected agricultural commodities: First phase of September 2026</em>. <a href="https://psa.gov.ph/content/price-situationer-selected-agricultural-commodities-first-phase-september-2026" target="_blank" rel="noopener noreferrer">https://psa.gov.ph/content/price-situationer-selected-agricultural-commodities-first-phase-september-2026</a></li>
+    <li>Philippine Statistics Authority. (n.d.). <em>Consumer price index and inflation rate</em>. <a href="https://psa.gov.ph/price-indices/cpi-ir" target="_blank" rel="noopener noreferrer">https://psa.gov.ph/price-indices/cpi-ir</a></li>
+    <li>Pilapil, L. A. (2002, October 29). <em>Small film, big impact</em>. Philstar.com. <a href="https://qa.philstar.com/lifestyle/young-star/2002/10/29/181887/small-film-big-impact/" target="_blank" rel="noopener noreferrer">https://qa.philstar.com/lifestyle/young-star/2002/10/29/181887/small-film-big-impact/</a></li>
+    <li>Portes, G. M. (Director). (2002). <em>Mga Munting Tinig (Small Voices)</em> [Film].</li>
+    <li>Ramon Magsaysay Award Foundation. (n.d.). <em>Del Mundo, Fe</em>. <a href="https://rmaward.asia/rmawardees/del-mundo-fe/" target="_blank" rel="noopener noreferrer">https://rmaward.asia/rmawardees/del-mundo-fe/</a></li>
+    <li>SunStar Pampanga. (2024, June 27). <em>Apalit celebrates feast of Apung Iru</em>. <a href="https://www.sunstar.com.ph/amp/story/pampanga/apalit-celebrates-feast-of-apung-iru" target="_blank" rel="noopener noreferrer">https://www.sunstar.com.ph/amp/story/pampanga/apalit-celebrates-feast-of-apung-iru</a></li>
+    <li>United States Department of Agriculture, Foreign Agricultural Service. (2026). <em>Grain and feed update: Philippines</em>. <a href="https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Grain+and+Feed+Update_Manila_Philippines_RP2026-0017.pdf" target="_blank" rel="noopener noreferrer">https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Grain+and+Feed+Update_Manila_Philippines_RP2026-0017.pdf</a></li>
+    <li>World Bank. (n.d.). <em>Commodity markets</em>. <a href="https://www.worldbank.org/en/research/commodity-markets" target="_blank" rel="noopener noreferrer">https://www.worldbank.org/en/research/commodity-markets</a></li>
+    <li>May-akda. (2026). <em>Personal na koleksiyon ng mga larawan sa Apalit, Pampanga</em> [Mga litrato].</li>
+  </ol>
+</section>
+
 <section class="section" id="pangkat">
-  <p class="section-label">11 · Dahon ng Pagpapatibay</p>
+  <p class="section-label">08 · Dahon ng Pagpapatibay</p>
   <h2>Dahon ng Pagpapatibay</h2>
 
   <p>
@@ -612,7 +594,7 @@ h3{font-size:1.1rem}
 </section>
 
 <section class="section" id="peer-evaluation">
-  <p class="section-label">12 · Peer Evaluation</p>
+  <p class="section-label">09 · Peer Evaluation</p>
   <h2>Peer Evaluation</h2>
   <p>Maglagay ng puntos batay sa kontribusyon ng bawat miyembro sa pagsasagawa ng panukalang proyekto, mula sa pagpaplano hanggang sa implementasyon nito. Pinakamataas na iskor: 50 puntos bawat miyembro.</p>
   <h3>Gabay sa pagmamarka</h3>
@@ -737,10 +719,10 @@ h3{font-size:1.1rem}
   }
 
   // Bookmark ribbon
-  const marks = [["simula","SIMULA","#f5d166"],["talumpati","TALUMPATI","#f39ab9"],["sinopsis","SINOPSIS","#8dc5e4"],
-    ["talambuhay-althea","THEA","#a9d8bd"],["talambuhay-fe","DR. FE","#c5b2e2"],["sanaysay","LAKBAY-SANAYSAY","#f1a66e"],
-    ["abstrak","ABSTRAK","#f5d166"],["pananaliksik-buong","RESEARCH","#8dc5e4"],
-    ["pagninilay","REPLEKSYON","#a9d8bd"],["pangkat","PANGKAT","#c5b2e2"],["peer-evaluation","PEER","#f1a66e"]];
+  const marks = [["simula","SIMULA","#f5d166"],["sinopsis","SINOPSIS","#8dc5e4"],["abstrak","ABSTRAK","#f5d166"],
+    ["talambuhay-althea","BIONOTE","#a9d8bd"],["talumpati","TALUMPATI","#f39ab9"],["sanaysay","LAKBAY-SANAYSAY","#f1a66e"],
+    ["pagninilay","REPLEKSYON","#a9d8bd"],["sanggunian","SANGGUNIAN","#f5d166"],
+    ["pangkat","PANGKAT","#c5b2e2"],["peer-evaluation","PEER","#f1a66e"]];
   const nav = d.createElement("nav");
   nav.className = "ribbon"; nav.setAttribute("aria-label", "Mabilisang bookmark");
   marks.forEach(([id, label, c]) => {
